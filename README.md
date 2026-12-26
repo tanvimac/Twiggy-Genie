@@ -6,9 +6,9 @@ AI-powered food-commerce backend, authenticated remote MCP server, and Genie web
 
 | Service | URL |
 | --- | --- |
-| **Frontend (React + Vite)** | `https://<your-frontend-domain>` |
-| **Backend API (FastAPI)** | `https://<your-backend-domain>` |
-| **MCP Endpoint (Streamable HTTP)** | `https://<your-backend-domain>/mcp` |
+| **Frontend (React + Vite)** | https://twiggy-genie-two-pi.vercel.app |
+| **Backend API (FastAPI)** | https://twiggy-genie-jgee.onrender.com |
+| **MCP Endpoint (Streamable HTTP)** | https://twiggy-genie-jgee.onrender.com/mcp |
 
 ## Setup (Backend)
 
