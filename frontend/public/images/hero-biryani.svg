@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#7c2d12" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1c1917" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <radialGradient id="rice" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="60%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="380" fill="#1c1917"/>
+  <rect width="1200" height="380" fill="url(#glow)"/>
+  <!-- Raita bowl -->
+  <ellipse cx="730" cy="185" rx="68" ry="30" fill="#e7e5e4"/>
+  <ellipse cx="730" cy="180" rx="56" ry="22" fill="#fafaf9"/>
+  <circle cx="722" cy="178" r="3" fill="#16a34a"/>
+  <circle cx="742" cy="182" r="2.5" fill="#dc2626"/>
+  <!-- Copper Handi -->
+  <ellipse cx="940" cy="315" rx="185" ry="34" fill="#0c0a09" opacity="0.65"/>
+  <path d="M770 215 Q785 325 940 325 Q1095 325 1110 215 Z" fill="url(#pot)"/>
+  <ellipse cx="940" cy="215" rx="170" ry="44" fill="#92400e"/>
+  <ellipse cx="940" cy="208" rx="156" ry="38" fill="url(#rice)"/>
+  <!-- Garnish & Spices -->
+  <ellipse cx="905" cy="196" rx="28" ry="14" fill="#b91c1c"/>
+  <ellipse cx="975" cy="204" rx="24" ry="12" fill="#991b1b"/>
+  <path d="M932 162 Q948 145 960 165 Q945 178 932 162 Z" fill="#22c55e"/>
+  <path d="M915 172 Q930 155 940 175 Q925 186 915 172 Z" fill="#16a34a"/>
+  <!-- Steam wisps -->
+  <path d="M890 140 Q880 110 895 85" stroke="#fed7aa" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round"/>
+  <path d="M945 130 Q960 98 942 70" stroke="#fed7aa" stroke-width="3" fill="none" opacity="0.45" stroke-linecap="round"/>
+  <path d="M995 142 Q985 112 1002 88" stroke="#fed7aa" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/>
+</svg>
