@@ -10,6 +10,7 @@ from typing import Any, Callable, Optional
 import jwt
 from fastapi import HTTPException
 from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
@@ -255,7 +256,11 @@ class MCPAuthMiddleware:
 
 def get_mcp_asgi_app() -> ASGIApp:
     """Return the authenticated Streamable HTTP MCP ASGI application."""
-    return MCPAuthMiddleware(mcp_server.streamable_http_app(stateless_http=True, streamable_http_path="/"))
+    return MCPAuthMiddleware(mcp_server.streamable_http_app(
+        stateless_http=True,
+        streamable_http_path="/",
+        transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
+    ))
 
 
 def reset_mcp_session_manager() -> None:
