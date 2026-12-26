@@ -126,16 +126,25 @@ def test_high_value_extra_confirmation_and_failure_preserves_cart(env: tuple[Tes
     client.post("/api/cart/items", headers=headers, json={"dish_id": "D0001", "quantity": 9})
     cid = client.post("/api/orders/preview", headers=headers).json()["confirmation_id"]
 
-    # Without extra_confirmed=true -> 400, confirmation remains unused & cart intact
+    # Without extra_confirmed=true on step 1 -> 400, returns NEW second_confirmation_id & cart intact
     fail = client.post("/api/orders", headers=headers, json={"confirmation_id": cid, "extra_confirmed": False})
     assert fail.status_code == 400
+    fail_body = fail.json()
+    assert fail_body["requires_extra_confirmation"] is True
+    step2_id = fail_body["second_confirmation_id"]
+    assert step2_id != cid
     assert len(client.get("/api/cart", headers=headers).json()["items"]) == 1
-    with SessionLocal() as db:
-        conf = db.get(OrderConfirmation, uuid.UUID(cid))
-        assert conf is not None and conf.used_at is None
 
-    # With extra_confirmed=true -> 201
-    ok = client.post("/api/orders", headers=headers, json={"confirmation_id": cid, "extra_confirmed": True})
+    # Passing extra_confirmed=true with the FIRST confirmation_id MUST fail (invalidated)
+    bypass = client.post("/api/orders", headers=headers, json={"confirmation_id": cid, "extra_confirmed": True})
+    assert bypass.status_code in (400, 409)
+
+    # Step 2 without extra_confirmed=true -> 400
+    no_flag = client.post("/api/orders", headers=headers, json={"confirmation_id": step2_id, "extra_confirmed": False})
+    assert no_flag.status_code == 400
+
+    # Step 2 WITH extra_confirmed=true -> 201
+    ok = client.post("/api/orders", headers=headers, json={"confirmation_id": step2_id, "extra_confirmed": True})
     assert ok.status_code == 201
 
 

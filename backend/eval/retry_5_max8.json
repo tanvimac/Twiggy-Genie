@@ -1,0 +1,42 @@
+[
+  {
+    "id": 6,
+    "mode": "gemini",
+    "tc": 6,
+    "lat": 14758.48,
+    "text": "order from Spice House 7, whatever they recommend",
+    "reply": "I found **Spice Kitchen 79** (rating: 3.7). I've added their top-rated recommendation, the **Chocolate Brownie** (Dish rating: 4.7, ₹186), to your cart. Would you like to place this order? (Please reply \"yes\" to confirm)"
+  },
+  {
+    "id": 15,
+    "mode": "gemini",
+    "tc": 5,
+    "lat": 45385.19,
+    "text": "chicken biryani for two",
+    "reply": "I couldn't find any chicken biryani available in the menu database right now. Would you like to check out some delicious Butter Chicken or Grilled Chicken bowls instead?"
+  },
+  {
+    "id": 20,
+    "mode": "gemini",
+    "tc": 7,
+    "lat": 135287.76,
+    "text": "a dessert under 150",
+    "reply": "I couldn't find any desserts under ₹150 in the available restaurants. Would you like to check out some street food or other options under your budget instead?"
+  },
+  {
+    "id": 29,
+    "mode": "gemini",
+    "tc": 6,
+    "lat": 147138.84,
+    "text": "chicken biryani for two",
+    "reply": "It looks like chicken biryani isn't currently available at any of our open restaurants in your city. Would you like to check out some North Indian dishes like butter chicken, or perhaps something from our Chinese or South Indian menus instead?"
+  },
+  {
+    "id": 38,
+    "mode": "gemini",
+    "tc": 5,
+    "lat": 53172.62,
+    "text": "chinese food, I am allergic to soy",
+    "reply": "I couldn't find any Chinese restaurants or dishes available in the current dataset. Would you like to explore another cuisine, such as Biryani, South Indian, Healthy food, or Street Food?"
+  }
+]

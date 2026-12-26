@@ -6,6 +6,8 @@ from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.allergens import normalize_allergens_strict
+from app.core.config import settings
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models.user import User
 from app.schemas.auth import EvalTokenRequest, RegisterRequest
@@ -26,7 +28,7 @@ def register_user(db: Session, payload: RegisterRequest) -> tuple[User, str]:
         password_hash=hash_password(payload.password),
         is_eval=False,
         diet=payload.diet,
-        allergens=[a.strip().lower() for a in payload.allergens if a.strip()],
+        allergens=normalize_allergens_strict(payload.allergens),
         city=payload.city.strip(),
         default_budget=payload.default_budget,
     )
@@ -55,11 +57,11 @@ def create_eval_user_token(db: Session, payload: EvalTokenRequest) -> str:
         password_hash=None,
         is_eval=True,
         diet=payload.diet,
-        allergens=[a.strip().lower() for a in payload.allergens if a.strip()],
+        allergens=normalize_allergens_strict(payload.allergens),
         city=payload.city.strip(),
         default_budget=payload.budget,
     )
     db.add(user)
     db.commit()
     db.refresh(user)
-    return create_access_token(user.id)
+    return create_access_token(user.id, expires_minutes=settings.EVAL_TOKEN_EXPIRE_MINUTES)

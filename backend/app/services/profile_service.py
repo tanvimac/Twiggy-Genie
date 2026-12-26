@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from sqlalchemy.orm import Session
 
+from app.core.allergens import normalize_allergens_strict
 from app.models.user import User
 from app.schemas.profile import ProfileUpdateRequest
 
@@ -13,7 +14,7 @@ def update_user_profile(db: Session, user: User, payload: ProfileUpdateRequest) 
     updates = payload.model_dump(exclude_unset=True)
 
     if "allergens" in updates and updates["allergens"] is not None:
-        updates["allergens"] = [a.strip().lower() for a in updates["allergens"] if a.strip()]
+        updates["allergens"] = normalize_allergens_strict(updates["allergens"])
     if "city" in updates and updates["city"] is not None:
         updates["city"] = updates["city"].strip()
     if "delivery_address" in updates and updates["delivery_address"] is not None:

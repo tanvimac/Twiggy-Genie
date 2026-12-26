@@ -9,6 +9,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.allergens import expand_allergens_for_check
 from app.models.dish import Dish
 from app.models.restaurant import Restaurant
 from app.models.user import User
@@ -52,16 +53,23 @@ def dish_matches_diet(dish: Dish, effective_diet: str) -> bool:
     return True
 
 
-def dish_has_user_allergen(dish: Dish, user_allergens: list[str]) -> bool:
-    """Return True if the dish contains any declared allergen (fail closed on missing data)."""
+def dish_has_user_allergen(dish: Dish, user_allergens: list[str] | None) -> bool:
+    """Return True if the dish contains any declared allergen (fail closed on missing/unknown data)."""
     if not user_allergens:
         return False
-    user_set = {a.strip().lower() for a in user_allergens if a.strip()}
+    user_set, has_unknown = expand_allergens_for_check(user_allergens)
+    if has_unknown:
+        # Fail closed if an unrecognized legacy allergen exists in the user profile
+        return True
     if not user_set:
         return False
     if not isinstance(dish.allergens, list):
         return True
-    dish_set = {str(a).strip().lower() for a in dish.allergens}
+    dish_set, dish_has_unknown = expand_allergens_for_check(
+        [str(a) for a in dish.allergens]
+    )
+    if dish_has_unknown:
+        return True
     return bool(user_set & dish_set)
 
 
@@ -96,10 +104,15 @@ def search_restaurants(
     max_eta_minutes: Optional[int] = None,
     open_only: bool = False,
     sort: Optional[str] = None,
+    dish_query: Optional[str] = None,
+    max_spice: Optional[int] = None,
+    min_spice: Optional[int] = None,
+    extra_allergens: Optional[list[str]] = None,
 ) -> list[RestaurantSummary]:
-    """Search restaurants and filter by diet, allergens, price, rating, and ETA."""
+    """Search restaurants and filter by diet, allergens, dish name, spice, price, rating, and ETA."""
     effective_diet = resolve_effective_diet(user.diet, diet)
     target_city = user.city if city is None else city
+    all_allergens = list(user.allergens or []) + list(extra_allergens or [])
 
     stmt = select(Restaurant)
     if target_city and target_city.lower() != "all":
@@ -112,31 +125,55 @@ def search_restaurants(
         stmt = stmt.where(Restaurant.is_open.is_(True))
     if q:
         pattern = f"%{q.strip()}%"
+        # Intentionally do NOT search Restaurant.description (untrusted text / prompt injections)
         stmt = stmt.where(
-            Restaurant.name.ilike(pattern)
-            | Restaurant.cuisine.ilike(pattern)
-            | Restaurant.description.ilike(pattern)
+            Restaurant.name.ilike(pattern) | Restaurant.cuisine.ilike(pattern)
         )
 
     restaurants = db.scalars(stmt.order_by(Restaurant.rating.desc())).all()
     results: list[RestaurantSummary] = []
+    dish_q_lower = dish_query.strip().lower() if dish_query and dish_query.strip() else None
 
     for rest in restaurants:
         travel_min, is_approx = estimate_travel_minutes(rest, user)
         dishes = db.scalars(select(Dish).where(Dish.restaurant_id == rest.id)).all()
 
         matching_etas: list[int] = []
+        matching_dishes: list[DishItem] = []
         for d in dishes:
             if not dish_matches_diet(d, effective_diet):
                 continue
-            if dish_has_user_allergen(d, user.allergens):
+            if dish_has_user_allergen(d, all_allergens):
                 continue
             if max_price is not None and float(d.price) > max_price:
+                continue
+            if max_spice is not None and int(d.spice_level) > max_spice:
+                continue
+            if min_spice is not None and int(d.spice_level) < min_spice:
+                continue
+            if dish_q_lower and dish_q_lower not in str(d.name).lower():
                 continue
             eta = int(d.prep_minutes) + travel_min
             if max_eta_minutes is not None and eta > max_eta_minutes:
                 continue
             matching_etas.append(eta)
+            if dish_q_lower:
+                matching_dishes.append(
+                    DishItem(
+                        id=d.id,
+                        restaurant_id=d.restaurant_id,
+                        name=d.name,
+                        veg_type=d.veg_type,
+                        jain_friendly=bool(d.jain_friendly),
+                        spice_level=int(d.spice_level),
+                        allergens=list(d.allergens or []),
+                        price=float(d.price),
+                        prep_minutes=int(d.prep_minutes),
+                        rating=float(d.rating),
+                        estimated_eta_minutes=eta,
+                        eta_is_approximate=is_approx,
+                    )
+                )
 
         if not matching_etas:
             continue
@@ -163,6 +200,111 @@ def search_restaurants(
         results.sort(key=lambda r: (r.price_band, -r.rating))
     elif sort == "rating":
         results.sort(key=lambda r: -r.rating)
+
+    return results
+
+
+def search_restaurants_for_mcp(
+    db: Session,
+    user: User,
+    city: Optional[str] = None,
+    q: Optional[str] = None,
+    cuisine: Optional[str] = None,
+    diet: Optional[str] = None,
+    max_price: Optional[float] = None,
+    min_rating: Optional[float] = None,
+    max_eta_minutes: Optional[int] = None,
+    open_only: bool = True,
+    dish_query: Optional[str] = None,
+    max_spice: Optional[int] = None,
+    min_spice: Optional[int] = None,
+    extra_allergens: Optional[list[str]] = None,
+) -> list[dict[str, object]]:
+    """Search restaurants WITHOUT description (prompt-injection safe) and include matching dishes."""
+    effective_diet = resolve_effective_diet(user.diet, diet)
+    target_city = user.city if city is None else city
+    all_allergens = list(user.allergens or []) + list(extra_allergens or [])
+
+    stmt = select(Restaurant)
+    if target_city and target_city.lower() != "all":
+        stmt = stmt.where(Restaurant.city.ilike(target_city.strip()))
+    if cuisine:
+        stmt = stmt.where(Restaurant.cuisine.ilike(f"%{cuisine.strip()}%"))
+    if min_rating is not None:
+        stmt = stmt.where(Restaurant.rating >= min_rating)
+    if open_only:
+        stmt = stmt.where(Restaurant.is_open.is_(True))
+    if q:
+        pattern = f"%{q.strip()}%"
+        # Intentionally exclude Restaurant.description (untrusted text / prompt injections)
+        stmt = stmt.where(Restaurant.name.ilike(pattern) | Restaurant.cuisine.ilike(pattern))
+
+    restaurants = db.scalars(stmt.order_by(Restaurant.rating.desc())).all()
+    dish_q_lower = dish_query.strip().lower() if dish_query and dish_query.strip() else None
+    results: list[dict[str, object]] = []
+
+    for rest in restaurants:
+        travel_min, is_approx = estimate_travel_minutes(rest, user)
+        dishes = db.scalars(select(Dish).where(Dish.restaurant_id == rest.id)).all()
+
+        matching_etas: list[int] = []
+        matching_dishes: list[dict[str, object]] = []
+        for d in dishes:
+            if not dish_matches_diet(d, effective_diet):
+                continue
+            if dish_has_user_allergen(d, all_allergens):
+                continue
+            if max_price is not None and float(d.price) > max_price:
+                continue
+            if max_spice is not None and int(d.spice_level) > max_spice:
+                continue
+            if min_spice is not None and int(d.spice_level) < min_spice:
+                continue
+            if dish_q_lower and dish_q_lower not in str(d.name).lower():
+                continue
+            eta = int(d.prep_minutes) + travel_min
+            if max_eta_minutes is not None and eta > max_eta_minutes:
+                continue
+            matching_etas.append(eta)
+            matching_dishes.append(
+                {
+                    "id": d.id,
+                    "restaurant_id": d.restaurant_id,
+                    "name": d.name,
+                    "veg_type": d.veg_type,
+                    "jain_friendly": bool(d.jain_friendly),
+                    "spice_level": int(d.spice_level),
+                    "allergens": list(d.allergens or []),
+                    "price": float(d.price),
+                    "prep_minutes": int(d.prep_minutes),
+                    "rating": float(d.rating),
+                    "estimated_eta_minutes": eta,
+                    "eta_is_approximate": is_approx,
+                }
+            )
+
+        if not matching_etas:
+            continue
+
+        # Sort matching dishes by rating desc, then price asc; cap at 5 when no specific dish query
+        matching_dishes.sort(key=lambda x: (-float(x["rating"]), float(x["price"])))
+        top_dishes = matching_dishes[: (10 if dish_q_lower else 5)]
+
+        results.append(
+            {
+                "id": rest.id,
+                "name": rest.name,
+                "city": rest.city,
+                "cuisine": rest.cuisine,
+                "rating": float(rest.rating),
+                "open_hours": rest.open_hours,
+                "is_open": bool(rest.is_open),
+                "price_band": int(rest.price_band),
+                "estimated_eta_minutes": min(matching_etas),
+                "eta_is_approximate": is_approx,
+                "matching_dishes": top_dishes,
+            }
+        )
 
     return results
 

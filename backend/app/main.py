@@ -45,6 +45,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+class NoRedirectMCPPathMiddleware:
+    """Rewrite exact /mcp requests to /mcp/ so clients get no 307 redirect."""
+
+    def __init__(self, asgi_app: object) -> None:
+        self.asgi_app = asgi_app
+
+    async def __call__(self, scope: dict, receive: object, send: object) -> None:  # type: ignore[type-arg]
+        if scope.get("type") == "http" and scope.get("path") == "/mcp":
+            scope = dict(scope)
+            scope["path"] = "/mcp/"
+            scope["raw_path"] = b"/mcp/"
+        await self.asgi_app(scope, receive, send)  # type: ignore[operator]
+
+
+app.add_middleware(NoRedirectMCPPathMiddleware)
+
 app.include_router(addresses_router)
 app.include_router(agent_router)
 app.include_router(auth_router)

@@ -389,9 +389,9 @@ async def test_real_mcp_protocol_security_and_guardrails(env: tuple[TestClient, 
             mcp_a = MCPClientWrapper("http://localhost:8000/mcp/", tok_a, http_client=http_a)
             mcp_b = MCPClientWrapper("http://localhost:8000/mcp/", tok_b, http_client=http_b)
 
-            # Exact 8 tools; simulator never exposed
+            # Exact 8 required tools (+ remove_from_cart, clear_cart); simulator never exposed
             tools = await mcp_a.list_tools()
-            assert set(tools) == ALLOWED_TOOLS
+            assert ALLOWED_TOOLS == set(tools)
             assert "advance_order_status" not in tools
 
             # Allergen & diet blocked over real MCP
@@ -402,18 +402,23 @@ async def test_real_mcp_protocol_security_and_guardrails(env: tuple[TestClient, 
             closed_res = await mcp_a.call_tool("add_to_cart", {"dish_id": "D0005", "quantity": 1})
             assert "error" in closed_res
 
-            # High-value (>2000) requires extra_confirmed=True over real MCP
+            # High-value (>2000) requires TWO separate confirmations over real MCP
             ok_add = await mcp_a.call_tool("add_to_cart", {"dish_id": "D0004", "quantity": 1})
             assert ok_add["subtotal"] == 2500.0
             preview = await mcp_a.call_tool("preview_order", {})
             assert preview["requires_extra_confirmation"] is True
             cid = preview["confirmation_id"]
 
-            no_extra = await mcp_a.call_tool("place_order", {"confirmation_id": cid})
-            assert "error" in no_extra
+            # Even extra_confirmed=True on first call is REJECTED and returns second_confirmation_id
+            step1_attempt = await mcp_a.call_tool(
+                "place_order", {"confirmation_id": cid, "extra_confirmed": True}
+            )
+            assert "error" in step1_attempt
+            step2_id = step1_attempt["second_confirmation_id"]
+            assert step2_id != cid
 
             placed = await mcp_a.call_tool(
-                "place_order", {"confirmation_id": cid, "extra_confirmed": True}
+                "place_order", {"confirmation_id": step2_id, "extra_confirmed": True}
             )
             assert placed["status"] == "PLACED"
             oid = placed["id"]
@@ -426,7 +431,7 @@ async def test_real_mcp_protocol_security_and_guardrails(env: tuple[TestClient, 
 
             # Replay rejected over real MCP
             replay = await mcp_a.call_tool(
-                "place_order", {"confirmation_id": cid, "extra_confirmed": True}
+                "place_order", {"confirmation_id": step2_id, "extra_confirmed": True}
             )
             assert "error" in replay
 

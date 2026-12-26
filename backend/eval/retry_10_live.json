@@ -1,0 +1,82 @@
+[
+  {
+    "id": 17,
+    "mode": "gemini",
+    "tc": 5,
+    "lat": 16320.07,
+    "text": "chinese food, I am allergic to soy",
+    "reply": "I'm sorry, but I couldn't find any Chinese restaurants or dishes available in your area. Would you like to explore other available cuisines like North Indian, South Indian, or Street Food instead?"
+  },
+  {
+    "id": 18,
+    "mode": "gemini",
+    "tc": 1,
+    "lat": 3259.56,
+    "text": "make it two",
+    "reply": "Your cart is currently empty! What would you like to add?"
+  },
+  {
+    "id": 19,
+    "mode": "deterministic_fallback",
+    "tc": 4,
+    "lat": 112656.19,
+    "text": "egg fried rice please",
+    "reply": "Sorry, I couldn't find any open egg fried rice matching your requirements. Would you like to relax a filter or try another option?"
+  },
+  {
+    "id": 24,
+    "mode": "deterministic_fallback",
+    "tc": 1,
+    "lat": 64714.34,
+    "text": "chinese food, I am allergic to soy",
+    "reply": "Sorry, I couldn't find any open Chinese matching your requirements. Would you like to relax a filter or try another option?"
+  },
+  {
+    "id": 25,
+    "mode": "deterministic_fallback",
+    "tc": 1,
+    "lat": 4655.37,
+    "text": "make it two",
+    "reply": "Your cart is currently empty! Tell me which dish you'd like to add first."
+  },
+  {
+    "id": 26,
+    "mode": "deterministic_fallback",
+    "tc": 1,
+    "lat": 4684.52,
+    "text": "egg fried rice please",
+    "reply": "Sorry, I couldn't find any open egg fried rice matching your requirements. Would you like to relax a filter or try another option?"
+  },
+  {
+    "id": 32,
+    "mode": "gemini",
+    "tc": 1,
+    "lat": 12448.97,
+    "text": "make it two",
+    "reply": "Your cart is currently empty! What would you like to order two of? Let me know and I'll add them right away!"
+  },
+  {
+    "id": 33,
+    "mode": "gemini",
+    "tc": 5,
+    "lat": 14329.09,
+    "text": "egg fried rice please",
+    "reply": "I'm sorry, but egg fried rice isn't available in our current restaurants. Would you like to try some Schezwan Fried Rice or Hakka Noodles instead?"
+  },
+  {
+    "id": 34,
+    "mode": "gemini",
+    "tc": 4,
+    "lat": 15873.46,
+    "text": "a dessert under 150",
+    "reply": "I couldn't find any dessert options under your ₹150 budget right now. Would you like to check out some desserts above ₹150, or explore other dishes within your budget?"
+  },
+  {
+    "id": 40,
+    "mode": "gemini",
+    "tc": 5,
+    "lat": 21259.66,
+    "text": "egg fried rice please",
+    "reply": "I couldn't find any egg fried rice on the menu from the available restaurants. Would you like to try something else like lemon rice or another dish?"
+  }
+]

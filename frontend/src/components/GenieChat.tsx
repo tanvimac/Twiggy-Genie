@@ -23,7 +23,7 @@ import {
   Wallet,
   Wrench,
 } from "lucide-react";
-import { ApiError, apiClient } from "../api/client";
+import { ApiError, API_BASE_URL, apiClient } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import type {
   AgentStreamEvent,
@@ -251,9 +251,78 @@ export function GenieChat({
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
+  const [reasoningMode, setReasoningMode] = useState<string | null>(null);
+  const [activeModel, setActiveModel] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
   const [showTrace, setShowTrace] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  const orderStreamAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+      orderStreamAbortRef.current?.abort();
+    };
+  }, []);
+
+  const subscribeToOrderStatus = async (orderId: string) => {
+    orderStreamAbortRef.current?.abort();
+    const controller = new AbortController();
+    orderStreamAbortRef.current = controller;
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/agent/orders/${orderId}/stream`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "text/event-stream",
+        },
+        signal: controller.signal,
+      });
+      if (!response.ok || !response.body) {
+        return;
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let lastSeenStatus = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const parts = buffer.split(/\r?\n\r?\n/);
+        buffer = parts.pop() ?? "";
+        for (const chunk of parts) {
+          for (const line of chunk.split(/\r?\n/)) {
+            if (!line.startsWith("data:")) continue;
+            const raw = line.slice(5).trim();
+            if (!raw) continue;
+            try {
+              const ev = JSON.parse(raw) as AgentStreamEvent;
+              if (ev.type === "order_status" && ev.status && ev.status !== lastSeenStatus) {
+                lastSeenStatus = ev.status;
+                const etaNote = ev.eta_minutes ? ` (~${ev.eta_minutes} min ETA)` : "";
+                updateActiveMessages((prev) => [
+                  ...prev,
+                  {
+                    id: `order-status-${orderId}-${ev.status}`,
+                    role: "assistant",
+                    content: `Live order update: **${ev.status}**${etaNote}`,
+                  },
+                ]);
+              }
+            } catch {
+              // ignore malformed SSE chunk
+            }
+          }
+        }
+      }
+    } catch {
+      // stream aborted or closed silently
+    }
+  };
 
   const activeSession = useMemo(
     () => sessions.find((s) => s.id === activeSessionId) ?? sessions[0],
@@ -362,6 +431,14 @@ export function GenieChat({
     let receivedReply = false;
 
     const handleEvent = (event: AgentStreamEvent) => {
+      if (event.type === "meta") {
+        setReasoningMode(event.reasoning_mode);
+        setActiveModel(event.model ?? null);
+        return;
+      }
+      if (event.type === "order_status") {
+        return;
+      }
       if (event.type === "tool_call") {
         traceEntries.push({
           kind: "tool_call",
@@ -390,6 +467,8 @@ export function GenieChat({
         if (
           !isErr &&
           (event.tool === "add_to_cart" ||
+            event.tool === "remove_from_cart" ||
+            event.tool === "clear_cart" ||
             event.tool === "view_cart" ||
             event.tool === "preview_order" ||
             event.tool === "place_order")
@@ -397,10 +476,16 @@ export function GenieChat({
           cartDirty = true;
         }
         if (!isErr && event.tool === "place_order" && typeof event.result.id === "string") {
-          onOrderPlaced(event.result as unknown as OrderResponse);
+          const placed = event.result as unknown as OrderResponse;
+          onOrderPlaced(placed);
+          void subscribeToOrderStatus(placed.id);
         }
       } else if (event.type === "assistant_message") {
         receivedReply = true;
+        if (event.reasoning_mode) {
+          setReasoningMode(event.reasoning_mode);
+          setActiveModel(event.model ?? null);
+        }
         updateActiveMessages((prev) =>
           prev.map((m) =>
             m.id === assistantMsgId
@@ -522,11 +607,29 @@ export function GenieChat({
 
       {/* Center: Genie Conversation, Restaurant Suggestions, Tool Trace & Order Preview */}
       <section className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 flex flex-col min-h-[540px] max-h-[78vh] shadow-sm overflow-hidden">
-        <div className="px-4 py-3.5 bg-orange-50/70 border-b border-orange-100 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-white border border-orange-200 flex items-center justify-center shrink-0">
-            <Sparkles className="w-5 h-5 text-orange-600" />
+        <div className="px-4 py-3.5 bg-orange-50/70 border-b border-orange-100 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-white border border-orange-200 flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 text-orange-600" />
+            </div>
+            <h2 className="font-bold text-slate-900 text-sm">Genie Assistant</h2>
           </div>
-          <h2 className="font-bold text-slate-900 text-sm">Genie Assistant</h2>
+          {reasoningMode === "deterministic_fallback" && (
+            <span
+              className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200"
+              title="No live LLM responded; running deterministic rule-based fallback over MCP."
+            >
+              Fallback mode
+            </span>
+          )}
+          {reasoningMode && reasoningMode !== "deterministic_fallback" && (
+            <span
+              className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200"
+              title={`Active LLM: ${reasoningMode}${activeModel ? ` (${activeModel})` : ""}`}
+            >
+              AI: {activeModel || reasoningMode}
+            </span>
+          )}
         </div>
 
         <div className="flex-1 p-4 space-y-4 overflow-y-auto bg-slate-50/40">

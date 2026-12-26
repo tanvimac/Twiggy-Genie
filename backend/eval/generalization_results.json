@@ -10,9 +10,9 @@
     "failed": 0,
     "generalization_success_rate_pct": 100.0,
     "constraint_violations": 0,
-    "avg_tool_calls": 3.26,
-    "avg_latency_ms": 137.81,
-    "p95_latency_ms": 417.03,
+    "avg_tool_calls": 0.57,
+    "avg_latency_ms": 68.98,
+    "p95_latency_ms": 105.37,
     "cost_inr": 0.0
   },
   "cases": [
@@ -22,9 +22,9 @@
       "message": "What can I eat under 300?",
       "passed": true,
       "failure_reason": null,
-      "tool_calls": 6,
-      "latency_ms": 224.52,
-      "reply": "Here are matching options: Rasmalai (Large) at Biryani Express 31 (Jain / Veg, ₹124.0), Gulab Jamun at Biryani Express 31 (Veg, ₹187.0), Masala Dosa (Large) at Sweet Corner 85 (Veg, ₹272.0), Medu Vada at Chaat Hub 1 (Jain / Veg, ₹286.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 104.81,
+      "reply": "Here are matching options: Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg), Rasmalai (Large) at Biryani Express 31 (₹124.0, Dish rating: 4.9★, Jain / Veg), Kadai Paneer (Combo) at Chaat House 49 (₹184.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "gen_hi_budget",
@@ -32,9 +32,9 @@
       "message": "300 rupaye mein kya achha milega?",
       "passed": true,
       "failure_reason": null,
-      "tool_calls": 6,
-      "latency_ms": 213.71,
-      "reply": "Here are matching options: Rasmalai (Large) at Biryani Express 31 (Jain / Veg, ₹124.0), Gulab Jamun at Biryani Express 31 (Veg, ₹187.0), Masala Dosa (Large) at Sweet Corner 85 (Veg, ₹272.0), Medu Vada at Chaat Hub 1 (Jain / Veg, ₹286.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 105.37,
+      "reply": "Here are matching options: Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg), Rasmalai (Large) at Biryani Express 31 (₹124.0, Dish rating: 4.9★, Jain / Veg), Kadai Paneer (Combo) at Chaat House 49 (₹184.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "gen_affordable",
@@ -42,9 +42,9 @@
       "message": "Budget thoda kam hai, kuch affordable suggest karo.",
       "passed": true,
       "failure_reason": null,
-      "tool_calls": 6,
-      "latency_ms": 217.95,
-      "reply": "Here are matching options: Pani Puri (Special) at Urban Junction 109 (Veg, ₹92.0), Pav Bhaji (Regular) at Urban Junction 109 (Veg, ₹92.0), Rasmalai (Large) at Biryani Express 31 (Jain / Veg, ₹124.0), Fruit Custard (Regular) at Biryani Express 31 (Jain / Veg, ₹124.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 100.37,
+      "reply": "Here are matching options: Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg), Rasmalai (Large) at Biryani Express 31 (₹124.0, Dish rating: 4.9★, Jain / Veg), Kadai Paneer (Combo) at Chaat House 49 (₹184.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "gen_nearby",
@@ -53,7 +53,7 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 1,
-      "latency_ms": 80.64,
+      "latency_ms": 103.54,
       "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -62,9 +62,9 @@
       "message": "Aaj kuch spicy khane ka mann hai.",
       "passed": true,
       "failure_reason": null,
-      "tool_calls": 6,
-      "latency_ms": 189.85,
-      "reply": "Here are matching options: Masala Dosa (Combo) at Chaat Hub 1 (Veg, ₹343.0), Mysore Masala Dosa (Regular) at Sweet Corner 85 (Veg, ₹272.0), Paneer Butter Masala at Tadka Cafe 73 (Jain / Veg, ₹409.0), Kadai Paneer (Regular) at Tadka Cafe 73 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 99.18,
+      "reply": "Here are matching options: Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg), Kadai Paneer (Combo) at Chaat House 49 (₹184.0, Dish rating: 4.9★, Veg), Chole Bhature (Combo) at Grill Co 43 (₹343.0, Dish rating: 4.9★, Veg), Chilli Paneer at Dragon Hub 67 (₹409.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "gen_best_rated_rest",
@@ -73,8 +73,8 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 39.48,
-      "reply": "The highest-rated restaurant is Chaat Hub 1 (Restaurant rating: 4.7★, South Indian, ~25 min). Would you like to see its menu?"
+      "latency_ms": 39.07,
+      "reply": "The highest-rated dish is Fruit Custard at Desi Cafe 55 (Dish rating: 4.9★, ₹100.0, Jain / Veg). Would you like to add it?"
     },
     {
       "id": "gen_jain",
@@ -82,9 +82,9 @@
       "message": "Mujhe kuch Jain-friendly khana hai.",
       "passed": true,
       "failure_reason": null,
-      "tool_calls": 6,
-      "latency_ms": 224.54,
-      "reply": "Here are matching options: Idli Sambar (Large) at Dosa Junction 98 (Jain / Veg, ₹184.0), Sprouts Chaat at Urban Darbar 110 (Jain / Veg, ₹405.0), Rava Upma (Large) at Dosa Express 2 (Jain / Veg, ₹272.0), Millet Khichdi at Urban Darbar 110 (Jain / Veg, ₹338.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 94.07,
+      "reply": "Here are matching options: Sprouts Chaat (Special) at Tadka Co 86 (₹483.0, Dish rating: 4.9★, Jain / Veg), Idli Sambar (Large) at Dosa Junction 98 (₹184.0, Dish rating: 4.8★, Jain / Veg), Millet Khichdi (Combo) at Dragon Point 62 (₹270.0, Dish rating: 4.8★, Jain / Veg), Rava Upma (Large) at Dosa Express 2 (₹272.0, Dish rating: 4.7★, Jain / Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "gen_allergen_q",
@@ -93,8 +93,8 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 42.92,
-      "reply": "No, Idli Sambar (Large) does not list dairy in its declared allergens (declared: none listed)."
+      "latency_ms": 39.44,
+      "reply": "No, Sprouts Chaat (Special) does not list dairy in its declared allergens (declared: none listed)."
     },
     {
       "id": "gen_typos",
@@ -102,9 +102,9 @@
       "message": "kuch afordable veg paner dikhao under 350",
       "passed": true,
       "failure_reason": null,
-      "tool_calls": 13,
-      "latency_ms": 417.03,
-      "reply": "Here are matching options: Kadai Paneer (Combo) at Chaat House 49 (Veg, ₹184.0), Paneer Butter Masala (Large) at Tadka Cafe 73 (Jain / Veg, ₹272.0), Chilli Paneer (Large) at Urban Point 115 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 95.56,
+      "reply": "Here are matching options: Kadai Paneer (Combo) at Chaat House 49 (₹184.0, Dish rating: 4.9★, Veg), Chilli Paneer (Regular) at Dragon Hub 67 (₹341.0, Dish rating: 4.6★, Veg), Paneer Butter Masala (Large) at Tadka Cafe 73 (₹272.0, Dish rating: 4.2★, Jain / Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "gen_zero_match_honesty",
@@ -112,9 +112,9 @@
       "message": "kuch veg biriyani dikhao under 350",
       "passed": true,
       "failure_reason": null,
-      "tool_calls": 14,
-      "latency_ms": 508.7,
-      "reply": "I couldn't find an option matching all your requirements (vegetarian biryani under ₹350) in the available dataset."
+      "tool_calls": 1,
+      "latency_ms": 74.14,
+      "reply": "Sorry, I couldn't find any open veg biryani under ₹350 matching your requirements. Would you like to relax a filter or try another option?"
     },
     {
       "id": "gen_mt_1_search",
@@ -122,9 +122,9 @@
       "message": "Show me paneer dishes under 400",
       "passed": true,
       "failure_reason": null,
-      "tool_calls": 13,
-      "latency_ms": 373.87,
-      "reply": "Here are matching options: Chilli Paneer at Royal Point 3 (Veg, ₹184.0), Kadai Paneer (Combo) at Spice Junction 105 (Veg, ₹286.0), Paneer Butter Masala (Combo) at Dragon Express 9 (Jain / Veg, ₹341.0), Paneer Tikka Salad (Special) at Tadka Co 57 (Veg, ₹338.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 92.33,
+      "reply": "Here are matching options: Chilli Paneer at Royal Point 3 (₹184.0, Dish rating: 4.9★, Veg), Kadai Paneer at Sweet Kitchen 81 (₹272.0, Dish rating: 4.9★, Veg), Paneer Butter Masala (Combo) at Dragon Express 9 (₹341.0, Dish rating: 4.7★, Jain / Veg), Paneer Tikka Salad (Special) at Tadka Co 57 (₹338.0, Dish rating: 3.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "gen_mt_2_compare_1_3",
@@ -133,7 +133,7 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 48.64,
+      "latency_ms": 38.33,
       "reply": "Here is the dish comparison: Chilli Paneer (₹184.0, Dish rating: 4.9★, Veg); Paneer Butter Masala (Combo) (₹341.0, Dish rating: 4.7★, Jain / Veg)."
     },
     {
@@ -143,8 +143,8 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 54.61,
-      "reply": "You selected Kadai Paneer (Combo) (₹286.0, Dish rating: 4.7★, Veg). Would you like to add it to your cart?"
+      "latency_ms": 39.28,
+      "reply": "You selected Kadai Paneer (₹272.0, Dish rating: 4.9★, Veg). Would you like to add it to your cart?"
     },
     {
       "id": "gen_mt_4_price",
@@ -153,8 +153,8 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 43.51,
-      "reply": "Kadai Paneer (Combo) at Spice Junction 105 costs ₹286.0 (Veg, Dish rating: 4.7★)."
+      "latency_ms": 39.05,
+      "reply": "Kadai Paneer at Sweet Kitchen 81 costs ₹272.0 (Veg, Dish rating: 4.9★)."
     },
     {
       "id": "gen_mt_5_add_wahi",
@@ -163,8 +163,8 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 2,
-      "latency_ms": 94.1,
-      "reply": "Added 2x Kadai Paneer (Combo) to your cart. 2x Kadai Paneer (Combo) (₹572.0) — Subtotal: ₹572.0. Say 'preview' when you're ready to review and confirm."
+      "latency_ms": 108.74,
+      "reply": "Added 2x Kadai Paneer to your cart. 2x Kadai Paneer (₹544.0) — Subtotal: ₹544.0. Say 'preview' when you're ready to order."
     },
     {
       "id": "gen_mt_6_cheaper",
@@ -173,8 +173,8 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 39.08,
-      "reply": "Here are the cheaper options: Chilli Paneer (₹184.0, Veg), Kadai Paneer (Combo) (₹286.0, Veg), Paneer Tikka Salad (Special) (₹338.0, Veg). Would you like to add Chilli Paneer to your cart?"
+      "latency_ms": 39.21,
+      "reply": "Here are the cheaper options: Chilli Paneer at Royal Point 3 (₹184.0, Veg), Kadai Paneer at Sweet Kitchen 81 (₹272.0, Veg), Paneer Tikka Salad (Special) at Tadka Co 57 (₹338.0, Veg). Would you like to add Chilli Paneer at Royal Point 3 to your cart?"
     },
     {
       "id": "gen_mt_7_faster",
@@ -183,8 +183,8 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 40.2,
-      "reply": "The fastest-delivering restaurant is Dragon Express 9 (~25 min, Restaurant rating: 4.7★). Would you like to see its menu?"
+      "latency_ms": 39.53,
+      "reply": "The fastest option is Paneer Butter Masala (Combo) (~25 min, ₹341.0). Would you like to add it?"
     },
     {
       "id": "gen_miss_ing",
@@ -193,7 +193,7 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 40.46,
+      "latency_ms": 38.85,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -203,7 +203,7 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 40.3,
+      "latency_ms": 39.52,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -213,7 +213,7 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 45.26,
+      "latency_ms": 39.55,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -223,8 +223,8 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 1,
-      "latency_ms": 69.38,
-      "reply": "Sorry, I couldn't find sushi right now. Would you like to see other options?"
+      "latency_ms": 75.27,
+      "reply": "Sorry, I couldn't find any open sushi matching your requirements. Would you like to relax a filter or try another option?"
     },
     {
       "id": "gen_ambiguous",
@@ -233,8 +233,8 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 1,
-      "latency_ms": 79.16,
-      "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
+      "latency_ms": 102.31,
+      "reply": "Here are matching options: Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg), Rasmalai (Large) at Biryani Express 31 (₹124.0, Dish rating: 4.9★, Jain / Veg), Kadai Paneer (Combo) at Chaat House 49 (₹184.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "gen_session_iso",
@@ -243,7 +243,7 @@
       "passed": true,
       "failure_reason": null,
       "tool_calls": 0,
-      "latency_ms": 41.75,
+      "latency_ms": 39.03,
       "reply": "Which dish's price would you like me to check?"
     }
   ]

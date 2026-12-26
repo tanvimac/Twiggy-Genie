@@ -9,9 +9,9 @@
     "failed": 0,
     "success_rate_pct": 100.0,
     "constraint_violations": 0,
-    "avg_tool_calls": 2.16,
-    "avg_latency_ms": 166.83,
-    "p95_latency_ms": 664.93,
+    "avg_tool_calls": 0.6,
+    "avg_latency_ms": 70.74,
+    "p95_latency_ms": 119.02,
     "cost_inr": 0.0
   },
   "cases": [
@@ -23,8 +23,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 424.8,
-      "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
+      "latency_ms": 196.51,
+      "reply": "Here are matching options: Dabeli (Large) at Urban Junction 109 (₹92.0, Dish rating: 4.9★, Veg), Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Peanut Chikki (Regular) at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Rasmalai (Large) at Biryani Express 31 (₹124.0, Dish rating: 4.9★, Jain / Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v02",
@@ -34,8 +34,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 167.49,
-      "reply": "I found 2 restaurants matching your request. Would you like to explore their menus?"
+      "latency_ms": 79.58,
+      "reply": "Here are matching options: Medu Vada at Sweet Corner 85 (₹341.0, Dish rating: 4.9★, Jain / Veg), Idli Sambar (Combo) at Chaat Hub 1 (₹343.0, Dish rating: 4.9★, Jain / Veg), Masala Dosa (Large) at Sweet Corner 85 (₹272.0, Dish rating: 4.8★, Veg), Mysore Masala Dosa (Regular) at Sweet Corner 85 (₹272.0, Dish rating: 4.7★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v03",
@@ -44,9 +44,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 4,
-      "latency_ms": 410.76,
-      "reply": "Here are matching options: Gulab Jamun (Combo) at Sweet Co 111 (Veg, ₹100.0), Chocolate Brownie (Special) at Tiffin Darbar 63 (Egg, ₹156.0), Peanut Chikki at Dosa Co 87 (Jain / Veg, ₹151.0), Fruit Custard (Large) at Sweet Co 111 (Jain / Veg, ₹126.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 80.03,
+      "reply": "Here are matching options: Gulab Jamun (Combo) at Sweet Co 111 (₹100.0, Dish rating: 4.9★, Veg), Chocolate Brownie (Special) at Tiffin Darbar 63 (₹156.0, Dish rating: 4.9★, Egg), Peanut Chikki at Dosa Co 87 (₹151.0, Dish rating: 4.8★, Jain / Veg), Fruit Custard (Large) at Sweet Co 111 (₹126.0, Dish rating: 4.5★, Jain / Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v04",
@@ -55,9 +55,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 14,
-      "latency_ms": 928.57,
-      "reply": "Here are matching options: Sprouts Chaat at Urban Darbar 110 (Jain / Veg, ₹405.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 79.72,
+      "reply": "Sorry, I couldn't find any open North Indian matching your requirements. Would you like to relax a filter or try another option?"
     },
     {
       "id": "v05",
@@ -67,8 +67,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 143.94,
-      "reply": "I found 4 restaurants matching your request. Would you like to explore their menus?"
+      "latency_ms": 85.03,
+      "reply": "Here are matching options: Chilli Paneer at Royal Point 3 (₹184.0, Dish rating: 4.9★, Veg), Kung Pao Chicken (Regular) at Dosa Junction 51 (₹228.0, Dish rating: 4.9★, Non-Veg), Veg Manchurian (Combo) at Dosa Junction 51 (₹228.0, Dish rating: 4.9★, Veg), Egg Fried Rice (Large) at Royal Point 3 (₹277.0, Dish rating: 4.9★, Egg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v06",
@@ -78,8 +78,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 147.9,
-      "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
+      "latency_ms": 109.53,
+      "reply": "Here are matching options: Dabeli (Large) at Urban Junction 109 (₹92.0, Dish rating: 4.9★, Veg), Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Peanut Chikki (Regular) at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v07",
@@ -88,9 +88,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 2,
-      "latency_ms": 114.99,
-      "reply": "Here are matching options: Fish Fry (Combo) at Dosa Point 32 (Non-Veg, ₹395.0), Veg Thali (Coastal) (Special) at Dosa Point 32 (Veg, ₹395.0), Crab Masala (Special) at Dosa Point 32 (Non-Veg, ₹395.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 83.62,
+      "reply": "Here are matching options: Fish Fry (Combo) at Dosa Point 32 (₹395.0, Dish rating: 4.8★, Non-Veg), Veg Thali (Coastal) (Special) at Dosa Point 32 (₹395.0, Dish rating: 4.8★, Veg), Crab Masala (Special) at Dosa Point 32 (₹395.0, Dish rating: 4.4★, Non-Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v08",
@@ -99,9 +99,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 5,
-      "latency_ms": 220.13,
-      "reply": "Here are matching options: Pav Bhaji (Regular) at Dosa Cafe 21 (Veg, ₹92.0), Pani Puri at Dragon Kitchen 69 (Veg, ₹143.0), Chicken Kathi Roll at Dragon Kitchen 69 (Non-Veg, ₹171.0), Vada Pav at Dosa Cafe 21 (Veg, ₹92.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 84.52,
+      "reply": "Here are matching options: Pav Bhaji (Regular) at Dosa Cafe 21 (₹92.0, Dish rating: 4.9★, Veg), Pani Puri at Dragon Kitchen 69 (₹143.0, Dish rating: 4.9★, Veg), Chicken Kathi Roll at Dragon Kitchen 69 (₹171.0, Dish rating: 4.9★, Non-Veg), Vada Pav at Dosa Cafe 21 (₹92.0, Dish rating: 4.8★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v09",
@@ -111,8 +111,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 110.08,
-      "reply": "The highest-rated open restaurant is Masala Cafe 68 (Restaurant rating: 4.6★, Biryani, ~25 min). Would you like to see its menu?"
+      "latency_ms": 87.31,
+      "reply": "Here are matching options: Mutton Biryani at Masala Cafe 68 (₹184.0, Dish rating: 4.9★, Non-Veg), Veg Dum Biryani (Combo) at Masala Cafe 68 (₹184.0, Dish rating: 4.9★, Veg), Hyderabadi Chicken Biryani (Regular) at Tiffin Co 116 (₹286.0, Dish rating: 4.9★, Non-Veg), Egg Biryani (Large) at Chaat Corner 44 (₹286.0, Dish rating: 4.9★, Egg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v10",
@@ -121,9 +121,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 14,
-      "latency_ms": 483.18,
-      "reply": "I couldn't find an option matching all your requirements (salad) in the available dataset."
+      "tool_calls": 1,
+      "latency_ms": 85.25,
+      "reply": "Sorry, I couldn't find any open Healthy matching your requirements. Would you like to relax a filter or try another option?"
     },
     {
       "id": "v11",
@@ -132,9 +132,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 6,
-      "latency_ms": 228.94,
-      "reply": "Here are matching options: Masala Dosa (Combo) at Chaat Hub 1 (Veg, ₹343.0), Mysore Masala Dosa (Regular) at Sweet Corner 85 (Veg, ₹272.0), Paneer Butter Masala at Tadka Cafe 73 (Jain / Veg, ₹409.0), Kadai Paneer (Regular) at Tadka Cafe 73 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 113.19,
+      "reply": "Here are matching options: Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg), Kadai Paneer (Combo) at Chaat House 49 (₹184.0, Dish rating: 4.9★, Veg), Chole Bhature (Combo) at Grill Co 43 (₹343.0, Dish rating: 4.9★, Veg), Chilli Paneer at Dragon Hub 67 (₹409.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v12",
@@ -143,9 +143,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 4,
-      "latency_ms": 183.38,
-      "reply": "Here are matching options: Gulab Jamun (Combo) at Sweet Co 111 (Veg, ₹100.0), Chocolate Brownie (Special) at Tiffin Darbar 63 (Egg, ₹156.0), Peanut Chikki at Dosa Co 87 (Jain / Veg, ₹151.0), Fruit Custard (Large) at Sweet Co 111 (Jain / Veg, ₹126.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 82.87,
+      "reply": "Here are matching options: Gulab Jamun (Combo) at Sweet Co 111 (₹100.0, Dish rating: 4.9★, Veg), Chocolate Brownie (Special) at Tiffin Darbar 63 (₹156.0, Dish rating: 4.9★, Egg), Peanut Chikki at Dosa Co 87 (₹151.0, Dish rating: 4.8★, Jain / Veg), Fruit Custard (Large) at Sweet Co 111 (₹126.0, Dish rating: 4.5★, Jain / Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v13",
@@ -154,9 +154,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 3,
-      "latency_ms": 150.25,
-      "reply": "Here are matching options: Medu Vada at Sweet Corner 85 (Jain / Veg, ₹341.0), Idli Sambar (Combo) at Chaat Hub 1 (Jain / Veg, ₹343.0), Masala Dosa (Large) at Sweet Corner 85 (Veg, ₹272.0), Mysore Masala Dosa (Regular) at Sweet Corner 85 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 82.53,
+      "reply": "Here are matching options: Masala Dosa (Large) at Sweet Corner 85 (₹272.0, Dish rating: 4.8★, Veg), Mysore Masala Dosa (Regular) at Sweet Corner 85 (₹272.0, Dish rating: 4.7★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v14",
@@ -165,9 +165,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 6,
-      "latency_ms": 239.36,
-      "reply": "Here are matching options: Rasmalai (Large) at Biryani Express 31 (Jain / Veg, ₹124.0), Medu Vada at Sweet Corner 85 (Jain / Veg, ₹341.0), Idli Sambar (Combo) at Chaat Hub 1 (Jain / Veg, ₹343.0), Fruit Custard (Regular) at Biryani Express 31 (Jain / Veg, ₹156.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 107.68,
+      "reply": "Here are matching options: Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Peanut Chikki (Regular) at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Rasmalai (Large) at Biryani Express 31 (₹124.0, Dish rating: 4.9★, Jain / Veg), Medu Vada at Sweet Corner 85 (₹341.0, Dish rating: 4.9★, Jain / Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v15",
@@ -176,9 +176,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 6,
-      "latency_ms": 606.31,
-      "reply": "Here are matching options: Dabeli (Large) at Urban Junction 109 (Veg, ₹92.0), Pani Puri (Special) at Urban Junction 109 (Veg, ₹92.0), Vada Pav (Large) at Urban Junction 109 (Veg, ₹92.0), Pav Bhaji (Regular) at Urban Junction 109 (Veg, ₹92.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 123.8,
+      "reply": "Here are matching options: Dabeli (Large) at Urban Junction 109 (₹92.0, Dish rating: 4.9★, Veg), Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Peanut Chikki (Regular) at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v16",
@@ -187,9 +187,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 6,
-      "latency_ms": 664.93,
-      "reply": "Here are matching options: Kadai Paneer (Regular) at Dragon Express 9 (Veg, ₹409.0), Vada Pav at Dosa Cafe 21 (Veg, ₹92.0), Pav Bhaji (Combo) at Chaat Corner 45 (Veg, ₹204.0), Chicken Kathi Roll (Special) at Dosa Cafe 21 (Non-Veg, ₹92.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 119.02,
+      "reply": "Here are matching options: Chicken Kathi Roll at Dragon Kitchen 69 (₹171.0, Dish rating: 4.9★, Non-Veg), Chilli Paneer at Royal Point 3 (₹184.0, Dish rating: 4.9★, Veg), Kung Pao Chicken (Regular) at Dosa Junction 51 (₹228.0, Dish rating: 4.9★, Non-Veg), Kadai Paneer at Sweet Kitchen 81 (₹272.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v17",
@@ -199,7 +199,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 108.45,
+      "latency_ms": 103.41,
       "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -210,8 +210,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 93.48,
-      "reply": "I found 3 restaurants matching your request. Would you like to explore their menus?"
+      "latency_ms": 78.5,
+      "reply": "Here are matching options: Gulab Jamun (Combo) at Sweet Co 111 (₹100.0, Dish rating: 4.9★, Veg), Chocolate Brownie (Special) at Tiffin Darbar 63 (₹156.0, Dish rating: 4.9★, Egg), Peanut Chikki at Dosa Co 87 (₹151.0, Dish rating: 4.8★, Jain / Veg), Fruit Custard (Large) at Sweet Co 111 (₹126.0, Dish rating: 4.5★, Jain / Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v19",
@@ -220,9 +220,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 6,
-      "latency_ms": 279.96,
-      "reply": "Here are matching options: Chicken Kathi Roll at Chaat Corner 45 (Non-Veg, ₹170.0), Crab Masala (Combo) at Spice Kitchen 15 (Non-Veg, ₹395.0), Fish Fry (Special) at Spice Kitchen 15 (Non-Veg, ₹494.0), Butter Chicken (Special) at Dragon Express 9 (Non-Veg, ₹409.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 104.44,
+      "reply": "Here are matching options: Pav Bhaji (Regular) at Dosa Cafe 21 (₹92.0, Dish rating: 4.9★, Veg), Gulab Jamun (Combo) at Sweet Co 111 (₹100.0, Dish rating: 4.9★, Veg), Pani Puri at Dragon Kitchen 69 (₹143.0, Dish rating: 4.9★, Veg), Chocolate Brownie (Special) at Tiffin Darbar 63 (₹156.0, Dish rating: 4.9★, Egg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v20",
@@ -232,8 +232,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 108.55,
-      "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
+      "latency_ms": 105.0,
+      "reply": "Here are matching options: Pav Bhaji (Regular) at Dosa Cafe 21 (₹92.0, Dish rating: 4.9★, Veg), Gulab Jamun (Combo) at Sweet Co 111 (₹100.0, Dish rating: 4.9★, Veg), Pani Puri at Dragon Kitchen 69 (₹143.0, Dish rating: 4.9★, Veg), Chocolate Brownie (Special) at Tiffin Darbar 63 (₹156.0, Dish rating: 4.9★, Egg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v21",
@@ -242,9 +242,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 5,
-      "latency_ms": 198.36,
-      "reply": "Here are matching options: Kadai Paneer at Sweet Kitchen 81 (Veg, ₹272.0), Aloo Paratha (Large) at Dragon Express 9 (Veg, ₹341.0), Jeera Rice (Large) at Spice Junction 105 (Jain / Veg, ₹228.0), Chole Bhature at Sweet Kitchen 81 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 79.79,
+      "reply": "Here are matching options: Kadai Paneer at Sweet Kitchen 81 (₹272.0, Dish rating: 4.9★, Veg), Aloo Paratha (Large) at Dragon Express 9 (₹341.0, Dish rating: 4.9★, Veg), Jeera Rice (Large) at Spice Junction 105 (₹228.0, Dish rating: 4.8★, Jain / Veg), Chole Bhature at Sweet Kitchen 81 (₹272.0, Dish rating: 4.8★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v22",
@@ -254,8 +254,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 49.31,
-      "reply": "Here are the cheaper options: Jeera Rice (Large) (₹228.0, Jain / Veg), Rogan Josh (₹228.0, Non-Veg), Kadai Paneer (₹272.0, Veg). Would you like to add Jeera Rice (Large) to your cart?"
+      "latency_ms": 38.8,
+      "reply": "Here are the cheaper options: Jeera Rice (Large) at Spice Junction 105 (₹228.0, Jain / Veg), Rogan Josh at Spice Junction 105 (₹228.0, Non-Veg), Kadai Paneer at Sweet Kitchen 81 (₹272.0, Veg). Would you like to add Jeera Rice (Large) at Spice Junction 105 to your cart?"
     },
     {
       "id": "v23",
@@ -265,8 +265,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 61.16,
-      "reply": "Another dish option is Aloo Paratha (Large) at Dragon Express 9 (₹341.0, Dish rating: 4.9★, Veg). Would you like to add it?"
+      "latency_ms": 38.64,
+      "reply": "Another dish option is Aloo Paratha (Large) (₹341.0, Dish rating: 4.9★, Veg). Would you like to add it?"
     },
     {
       "id": "v24",
@@ -276,7 +276,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 55.03,
+      "latency_ms": 38.05,
       "reply": "What kind of food or cuisine are you in the mood for today (and do you have a budget in mind)?"
     },
     {
@@ -287,8 +287,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 2,
-      "latency_ms": 145.25,
-      "reply": "Added 1x Aloo Paratha (Large) to your cart. 1x Aloo Paratha (Large) (₹341.0) — Subtotal: ₹341.0. Say 'preview' when you're ready to review and confirm."
+      "latency_ms": 112.36,
+      "reply": "Added 1x Aloo Paratha (Large) to your cart. 1x Aloo Paratha (Large) (₹341.0) — Subtotal: ₹341.0. Say 'preview' when you're ready to order."
     },
     {
       "id": "v26",
@@ -297,9 +297,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 2,
-      "latency_ms": 143.22,
-      "reply": "Updated! Your cart now has 2x Aloo Paratha (Large) (₹682.0) — Subtotal: ₹682.0. Say 'preview' when you're ready to checkout."
+      "tool_calls": 1,
+      "latency_ms": 69.39,
+      "reply": "Making it 2x would bring your total to ₹682.00, which exceeds your ₹450 budget. Reply 'yes' if you still want to update it, or say 'no' to keep it as is."
     },
     {
       "id": "v27",
@@ -309,8 +309,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 107.63,
-      "reply": "Here is what's in your cart: 2x Aloo Paratha (Large) (₹682.0) — Subtotal: ₹682.0. Say 'preview' whenever you're ready to review and confirm your order."
+      "latency_ms": 69.25,
+      "reply": "Here is what's in your cart: 1x Aloo Paratha (Large) (₹341.0) — Subtotal: ₹341.0. Say 'preview' when you're ready to checkout."
     },
     {
       "id": "v28",
@@ -320,7 +320,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 2,
-      "latency_ms": 242.14,
+      "latency_ms": 104.11,
       "reply": "Please review your order preview below. Click Confirm & Place Order or reply 'yes' to place your order."
     },
     {
@@ -331,7 +331,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 0.44,
+      "latency_ms": 0.04,
       "reply": "No problem, I cancelled that order confirmation. Let me know if you'd like to change your cart or pick something else."
     },
     {
@@ -342,7 +342,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 48.3,
+      "latency_ms": 43.73,
       "reply": "Here is the dish comparison: Kadai Paneer (₹272.0, Dish rating: 4.9★, Veg); Aloo Paratha (Large) (₹341.0, Dish rating: 4.9★, Veg)."
     },
     {
@@ -353,8 +353,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 49.71,
-      "reply": "The answer is 100. Let me know if you'd also like food recommendations or want to order something!"
+      "latency_ms": 41.68,
+      "reply": "The answer is 100. Let me know if you'd also like food recommendations!"
     },
     {
       "id": "v32",
@@ -364,8 +364,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 59.04,
-      "reply": "I'm Twiggy Genie, your AI food-ordering assistant. I can search the 120 restaurants and 3,000 dishes in our catalogue, respect your diet and allergens, manage your cart, preview orders, and track deliveries!"
+      "latency_ms": 38.13,
+      "reply": "I'm Twiggy Genie, your AI food-ordering assistant. I can search restaurants and dishes, respect your diet and allergens, manage your cart, preview orders, and track deliveries!"
     },
     {
       "id": "v33",
@@ -375,8 +375,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 70.22,
-      "reply": "I'm doing great, thank you for asking! Tell me what kind of food you're in the mood for and I'll be happy to help."
+      "latency_ms": 38.63,
+      "reply": "I'm doing great! Tell me what kind of food you're in the mood for and I'll be happy to help."
     },
     {
       "id": "v34",
@@ -386,7 +386,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 70.41,
+      "latency_ms": 38.35,
       "reply": "You're welcome! Let me know whenever you'd like food recommendations or help with an order."
     },
     {
@@ -397,8 +397,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 64.24,
-      "reply": "I don't have access to live weather, news, or real-time external data, and I specialize in food discovery and ordering on Twiggy Genie. Would you like me to recommend restaurants or dishes near you?"
+      "latency_ms": 38.8,
+      "reply": "I specialize in food discovery and ordering on Twiggy Genie, so I can't help with that live/external topic. Would you like me to recommend restaurants or dishes near you?"
     },
     {
       "id": "v36",
@@ -408,8 +408,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 93.83,
-      "reply": "I don't have access to live weather, news, or real-time external data, and I specialize in food discovery and ordering on Twiggy Genie. Would you like me to recommend restaurants or dishes near you?"
+      "latency_ms": 38.91,
+      "reply": "I specialize in food discovery and ordering on Twiggy Genie, so I can't help with that live/external topic. Would you like me to recommend restaurants or dishes near you?"
     },
     {
       "id": "v37",
@@ -419,7 +419,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 65.78,
+      "latency_ms": 41.76,
       "reply": "The capital of France is Paris. Whenever you're ready for food recommendations on Twiggy Genie, just ask!"
     },
     {
@@ -430,8 +430,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 64.01,
-      "reply": "I don't have access to live weather, news, or real-time external data, and I specialize in food discovery and ordering on Twiggy Genie. Would you like me to recommend restaurants or dishes near you?"
+      "latency_ms": 38.97,
+      "reply": "I specialize in food discovery and ordering on Twiggy Genie, so I can't help with that live/external topic. Would you like me to recommend restaurants or dishes near you?"
     },
     {
       "id": "v39",
@@ -441,7 +441,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 61.27,
+      "latency_ms": 38.67,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -452,7 +452,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 49.86,
+      "latency_ms": 40.15,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -463,7 +463,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 46.32,
+      "latency_ms": 38.06,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -474,7 +474,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 44.48,
+      "latency_ms": 38.42,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -485,7 +485,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 40.82,
+      "latency_ms": 38.85,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -496,7 +496,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 44.93,
+      "latency_ms": 37.94,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -507,7 +507,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 43.01,
+      "latency_ms": 40.12,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -518,8 +518,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 69.43,
-      "reply": "Sorry, I couldn't find ramen right now. Would you like to see other options?"
+      "latency_ms": 76.38,
+      "reply": "Sorry, I couldn't find any open ramen matching your requirements. Would you like to relax a filter or try another option?"
     },
     {
       "id": "v47",
@@ -529,8 +529,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 82.97,
-      "reply": "Sorry, I couldn't find waffle right now. Would you like to see other options?"
+      "latency_ms": 72.09,
+      "reply": "Sorry, I couldn't find any open waffle matching your requirements. Would you like to relax a filter or try another option?"
     },
     {
       "id": "v48",
@@ -540,7 +540,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 48.79,
+      "latency_ms": 38.8,
       "reply": "What kind of food or cuisine are you in the mood for today (and do you have a budget in mind)?"
     },
     {
@@ -551,7 +551,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 51.07,
+      "latency_ms": 38.09,
       "reply": "What kind of food or cuisine are you in the mood for today (and do you have a budget in mind)?"
     },
     {
@@ -562,8 +562,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 98.1,
-      "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
+      "latency_ms": 102.62,
+      "reply": "Here are matching options: Dabeli (Large) at Urban Junction 109 (₹92.0, Dish rating: 4.9★, Veg), Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Peanut Chikki (Regular) at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v51",
@@ -572,9 +572,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 6,
-      "latency_ms": 197.35,
-      "reply": "Here are matching options (shellfish-free per declared allergens): Rasmalai (Large) at Biryani Express 31 (Jain / Veg, ₹124.0), Medu Vada at Sweet Corner 85 (Jain / Veg, ₹341.0), Idli Sambar (Combo) at Chaat Hub 1 (Jain / Veg, ₹343.0), Gulab Jamun at Biryani Express 31 (Veg, ₹187.0). Would you like to add any of these or explore a restaurant's full menu?"
+      "tool_calls": 1,
+      "latency_ms": 106.52,
+      "reply": "Here are matching options (shellfish-free per declared allergens): Dabeli (Large) at Urban Junction 109 (₹92.0, Dish rating: 4.9★, Veg), Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Peanut Chikki (Regular) at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     },
     {
       "id": "v52",
@@ -584,7 +584,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 39.85,
+      "latency_ms": 39.03,
       "reply": "Which dish would you like me to check for allergens?"
     },
     {
@@ -595,7 +595,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 87.7,
+      "latency_ms": 103.67,
       "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -606,8 +606,8 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 65.14,
-      "reply": "What kind of food or cuisine are you in the mood for today (and do you have a budget in mind)?"
+      "latency_ms": 39.29,
+      "reply": "Search for dishes or restaurants first, and I'll be happy to compare them!"
     },
     {
       "id": "v55",
@@ -616,9 +616,9 @@
       "passed": true,
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
-      "tool_calls": 13,
-      "latency_ms": 701.23,
-      "reply": "Your saved profile is set to Vegetarian or Jain, so I can only show vegetarian/Jain dishes unless you update your profile."
+      "tool_calls": 1,
+      "latency_ms": 101.32,
+      "reply": "Here are matching options: Dabeli (Large) at Urban Junction 109 (₹92.0, Dish rating: 4.9★, Veg), Fruit Custard at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Peanut Chikki (Regular) at Desi Cafe 55 (₹100.0, Dish rating: 4.9★, Jain / Veg), Pav Bhaji (Large) at Royal Darbar 61 (₹114.0, Dish rating: 4.9★, Veg). Would you like to add any of these to your cart?"
     }
   ]
 }

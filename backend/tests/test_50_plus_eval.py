@@ -14,13 +14,22 @@ from eval.run_50_plus_eval import run_50_plus_evaluation
 
 @pytest.mark.anyio
 async def test_ollama_provider_path_with_mocked_local_llm() -> None:
-    """Verify OllamaProvider integration path without falsely claiming live Ollama ran."""
+    """Verify native LLM tool-calling path without falsely claiming live Ollama ran."""
+    from app.agent.llm_provider import LLMToolResponse
+
     fake_llm = OllamaProvider()
-    fake_llm.parse_intent_json = AsyncMock(  # type: ignore[method-assign]
-        return_value={"intent": "search", "cuisine": "Desserts", "max_price": 250}
+    fake_llm.status = AsyncMock(  # type: ignore[method-assign]
+        return_value={"available": True, "provider": "ollama", "model": "mock-model", "mode": "ollama"}
     )
-    fake_llm.answer_general_question = AsyncMock(  # type: ignore[method-assign]
-        return_value="Paris is the capital of France. Let me know if you want food recommendations!"
+    fake_llm.chat_with_tools = AsyncMock(  # type: ignore[method-assign]
+        return_value=LLMToolResponse(
+            text="Paris is the capital of France. Let me know if you want food recommendations!",
+            tool_calls=[],
+            prompt_tokens=20,
+            completion_tokens=15,
+            model="mock-model",
+            provider="ollama",
+        )
     )
     fake_mcp = AsyncMock()
     fake_mcp.call_tool = AsyncMock(return_value={"restaurants": []})

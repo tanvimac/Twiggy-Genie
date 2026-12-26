@@ -14,8 +14,20 @@ class PendingConfirmation:
     total_amount: float
     requires_extra_confirmation: bool
     expires_at: Optional[datetime] = None
+    step: int = 1
+    second_confirmation_id: Optional[str] = None
     normal_approved: bool = False
     extra_approved: bool = False
+
+
+@dataclass
+class PendingSwap:
+    remove_dish_id: str
+    remove_dish_name: str
+    add_dish_id: str
+    add_dish_name: str
+    restaurant_name: str
+    quantity: int = 1
 
 
 @dataclass
@@ -36,7 +48,15 @@ class ConversationState:
     last_search_filters: dict[str, Any] = field(default_factory=dict)
     session_allergens: list[str] = field(default_factory=list)
     session_diet: Optional[str] = None
+    session_budget: Optional[float] = None
+    session_max_eta: Optional[int] = None
+    session_max_spice: Optional[int] = None
+    pending_question: Optional[str] = None
     pending_confirmation: Optional[PendingConfirmation] = None
+    pending_swap: Optional[PendingSwap] = None
+    pending_budget_confirm: Optional[dict[str, Any]] = None
+    last_order_id: Optional[str] = None
+    last_order_status: Optional[str] = None
 
     def clear_confirmation(self) -> None:
         self.pending_confirmation = None

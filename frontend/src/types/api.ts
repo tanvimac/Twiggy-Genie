@@ -180,16 +180,33 @@ export interface AgentToolResultEvent {
   result: Record<string, unknown>;
 }
 
+export interface AgentMetaEvent {
+  type: "meta";
+  reasoning_mode: string;
+  model?: string | null;
+}
+
 export interface AgentAssistantMessageEvent {
   type: "assistant_message";
   reply: string;
   needs_clarification: boolean;
+  reasoning_mode?: string;
+  model?: string | null;
+}
+
+export interface AgentOrderStatusEvent {
+  type: "order_status";
+  order_id: string;
+  status: string;
+  eta_minutes?: number;
 }
 
 export type AgentStreamEvent =
+  | AgentMetaEvent
   | AgentToolCallEvent
   | AgentToolResultEvent
-  | AgentAssistantMessageEvent;
+  | AgentAssistantMessageEvent
+  | AgentOrderStatusEvent;
 
 export interface ChatTraceEntry {
   kind: "tool_call" | "tool_result";

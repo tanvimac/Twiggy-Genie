@@ -40,7 +40,7 @@ def _has_leaked_ids(reply: str) -> bool:
 
 
 async def run_generalization_evaluation() -> dict[str, Any]:
-    TestingSessionLocal = _setup_isolated_db()
+    TestingSessionLocal, _, _ = _setup_isolated_db()
     llm_status = await OllamaProvider().status()
 
     def override_get_db() -> Generator[Session, None, None]:

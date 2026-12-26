@@ -10,36 +10,20 @@ AI-powered food-commerce backend, authenticated remote MCP server, and Genie web
 | **Backend API (FastAPI)** | https://twiggy-genie-jgee.onrender.com |
 | **MCP Endpoint (Streamable HTTP)** | https://twiggy-genie-jgee.onrender.com/mcp |
 
-## Setup (Backend)
+## Connecting to the Live MCP Server (`/mcp`)
 
-1. Create and activate the Python 3.13 virtual environment:
-   ```bash
-   cd backend
-   python3.13 -m venv .venv
-   .venv/bin/pip install -r requirements.txt
-   ```
-2. Copy `.env.example` to `.env` in the project root and set `DATABASE_URL` (Neon free-tier PostgreSQL) and `JWT_SECRET_KEY`. Optionally set `OLLAMA_MODEL` (for free local Ollama) or `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` (for live cloud LLM reasoning).
-3. Run migrations and seed the official dataset:
-   ```bash
-   PYTHONPATH=. .venv/bin/alembic upgrade head
-   PYTHONPATH=. .venv/bin/python -m app.db.seed
-   ```
-4. Start the API + MCP server:
-   ```bash
-   PYTHONPATH=. .venv/bin/uvicorn app.main:app --reload
-   ```
+Both `/mcp` and `/mcp/` work directly over Streamable HTTP with **no 307 redirect**.
 
-## Connecting to the MCP Server (`/mcp`)
-
-- **Endpoint:** `http://localhost:8000/mcp` (Streamable HTTP)
-- **Authentication:** `Authorization: Bearer <token>`
-- **Obtain an evaluation token:**
+- **Obtain a 7-day evaluation token:**
   ```bash
-  curl -X POST http://localhost:8000/api/eval/token \
+  curl -X POST https://twiggy-genie-jgee.onrender.com/api/eval/token \
     -H "Content-Type: application/json" \
-    -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":300}'
+    -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
   ```
-- **Tools exposed (8):** `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+- **Tools exposed (10):**
+  - 8 required: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`
+  - 2 convenience cart tools: `remove_from_cart`, `clear_cart`
+  - All tools return typed Pydantic `outputSchema` models (no untrusted restaurant `description` fields) and report errors via proper MCP `isError=True`.
 
 ### Claude Desktop (`claude_desktop_config.json`)
 
@@ -51,9 +35,9 @@ AI-powered food-commerce backend, authenticated remote MCP server, and Genie web
       "args": [
         "-y",
         "mcp-remote",
-        "http://localhost:8000/mcp",
+        "https://twiggy-genie-jgee.onrender.com/mcp",
         "--header",
-        "Authorization: Bearer <YOUR_EVAL_OR_USER_JWT>"
+        "Authorization: Bearer <YOUR_EVAL_TOKEN>"
       ]
     }
   }
@@ -66,9 +50,9 @@ AI-powered food-commerce backend, authenticated remote MCP server, and Genie web
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "http://localhost:8000/mcp",
+      "url": "https://twiggy-genie-jgee.onrender.com/mcp",
       "headers": {
-        "Authorization": "Bearer <YOUR_EVAL_OR_USER_JWT>"
+        "Authorization": "Bearer <YOUR_EVAL_TOKEN>"
       }
     }
   }
@@ -80,75 +64,85 @@ AI-powered food-commerce backend, authenticated remote MCP server, and Genie web
 ```bash
 npx @modelcontextprotocol/inspector
 ```
-In the Inspector UI, select **Transport Type:** `Streamable HTTP`, **URL:** `http://localhost:8000/mcp`, and add header `Authorization: Bearer <YOUR_EVAL_OR_USER_JWT>`.
+Select **Transport Type:** `Streamable HTTP`, **URL:** `https://twiggy-genie-jgee.onrender.com/mcp`, and header `Authorization: Bearer <YOUR_EVAL_TOKEN>`.
+
+## Environment Variables
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `DATABASE_URL` | PostgreSQL connection URL (Neon free tier) | required |
+| `JWT_SECRET_KEY` | Signing secret for JWT tokens | required |
+| `FRONTEND_ORIGIN` | Allowed CORS origin(s), comma-separated | `http://localhost:5173` |
+| `LLM_PROVIDER` | Preferred provider (`gemini`, `groq`, `openrouter`, `ollama`) | auto |
+| `GEMINI_API_KEY` | Google AI Studio key (free tier) | optional |
+| `GEMINI_MODEL` | Gemini model with native tool calling | `gemini-3.5-flash-lite` |
+| `GROQ_API_KEY` | Groq API key | optional |
+| `GROQ_MODEL` | Groq model with tool calling | `openai/gpt-oss-20b` |
+| `OPENROUTER_API_KEY` | OpenRouter API key | optional |
+| `OPENROUTER_MODEL` | OpenRouter model | `openai/gpt-oss-20b:free` |
+| `OLLAMA_BASE_URL` | Local Ollama endpoint | `http://localhost:11434` |
+| `OLLAMA_MODEL` | Local Ollama model name | optional |
+| `ORDER_AUTO_ADVANCE_SECONDS` | Auto simulator interval per stage (0 disables) | `30` |
+| `EVAL_TOKEN_EXPIRE_MINUTES` | Eval token lifetime | `10080` (7 days) |
 
 ## Order Lifecycle Simulator (M2)
 
-Orders progress along `PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED` (or `CANCELLED` from `PLACED`/`ACCEPTED`). Evaluators can advance an active order step-by-step using:
+Orders automatically progress along `PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED` based on elapsed time since `created_at` (interval set by `ORDER_AUTO_ADVANCE_SECONDS`). It survives server restarts and never moves `CANCELLED` orders.
 
+Manual step-advance is also available:
 ```bash
-curl -X POST "http://localhost:8000/api/orders/<ORDER_ID>/advance" \
-  -H "Authorization: Bearer <YOUR_EVAL_OR_USER_JWT>"
+curl -X POST "https://twiggy-genie-jgee.onrender.com/api/orders/<ORDER_ID>/advance" \
+  -H "Authorization: Bearer <YOUR_EVAL_TOKEN>"
 ```
 
-## Running Tests
+## Honest End-to-End Evaluation Results (M6)
 
-```bash
-cd backend
-PYTHONPATH=. .venv/bin/pytest -v
-```
-
-## Eval Results (Official 40 Intents + Generalization — M6)
-
-Runs against an isolated in-memory SQLite DB seeded with the real `dataset/restaurants.json` (120) and `dataset/dishes.json` (3,000) over the real Streamable HTTP `/mcp/` server and client (never touches Neon):
+Runs all 40 official intents from `dataset/intents.json` against an isolated SQLite DB seeded with the real 120 restaurants and 3,000 dishes over the real Streamable HTTP `/mcp` server and client. Checks actual returned dishes, cart items, previews, and totals against the dataset for diet, normalized allergens, `max_total`, confirmation flow, and prompt-injection resistance.
 
 ```bash
 cd backend
-# Deterministic / Dataset-grounded NLU mode (default)
-PYTHONPATH=. .venv/bin/python -m eval.run_eval --mode deterministic
-
-# Live LLM mode (uses configured GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY / Ollama if available; falls back honestly if not)
-PYTHONPATH=. .venv/bin/python -m eval.run_eval --mode llm
+PYTHONPATH=. .venv/bin/python -m eval.run_eval --mode llm --limit 40 --delay 1.0
+PYTHONPATH=. .venv/bin/python -m eval.run_eval --mode deterministic --limit 40
 ```
 
-| Mode | Suite | Passed | Constraint Violations | Avg Tool Calls | Avg / p95 Latency | Estimated Cost |
-| --- | --- | --- | --- | --- | --- | --- |
-| `deterministic_mcp_e2e` | Official 40 Intents (`eval/run_eval.py`) | `40 / 40 (100.0%)` | `0` | `4.47` | `222.08 ms` / `488.64 ms` | `₹0.00` |
-| `deterministic_fallback` | 23 Unseen Generalization (`eval/run_generalization_eval.py`) | `23 / 23 (100.0%)` | `0` | `3.26` | `120.77 ms` / `349.68 ms` | `₹0.00` |
-| `deterministic_fallback` | 55 Varied Questions (`eval/run_50_plus_eval.py`) | `55 / 55 (100.0%)` | `0` | `2.16` | `178.82 ms` / `646.86 ms` | `₹0.00` |
-| `live_llm` (Ollama / Gemini / Groq / OpenRouter) | Official 40 Intents (`--mode llm`) | *Not run locally (no API key or Ollama model configured)* | — | — | — | — |
+| Mode | Model | Intents Evaluated | Honest Pass (Useful + Safe) | Constraint Violations | Avg Tool Calls | Avg / p95 Latency | Est. List Cost / Free Tier |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Live Gemini** (initial 40-intent run + slow retries + `#6` re-run) | `gemini-3.5-flash-lite` | `36 / 40` | `36 / 36 (100.0%)`* | `0` | `2.45` | `8,203.51 ms` / `17,282.77 ms` | `₹2.70` / `₹0.00` |
+| **Deterministic Fallback** (remaining 429 rate-limited cases) | Rule-based fallback | `4 / 40` (`19, 24, 25, 26`) | `4 / 4 (100.0%)` | `0` | `1.75` | `—` | `₹0.00` / `₹0.00` |
+| **Full Deterministic Run** (`--mode deterministic`) | Rule-based fallback | `40 / 40` | `40 / 40 (100.0%)` | `0` | `1.00` | `53.34 ms` / `67.95 ms` | `₹0.00` / `₹0.00` |
+
+*\*Honest audit notes:*
+- *All 12 "not available" replies (`3, 5, 10, 12, 17, 19, 24, 26, 31, 33, 34, 40`) plus `15, 20, 29, 38` were audited against `dataset/restaurants.json` and `dataset/dishes.json`: every one had **`0 hits`** in the user's city/diet/allergen profile.*
+- *After raising `max_steps` from `6` to `8`, intents `15, 20, 29, 38` all completed cleanly on live `gemini-3.5-flash-lite` with honest replies. Intent **`#6`** (`"order from Spice House 7, whatever they recommend"`) initially substituted **`Spice Kitchen 79`** when `Spice House 7` had 0 hits; after adding both a prompt rule and a code-level `add_to_cart` substitution guardrail, re-running `#6` live on `gemini-3.5-flash-lite` refused to substitute (`CART_ITEMS: 0`: `"I couldn't find a restaurant named \"Spice House 7\" in your city. Would you like me to search for similar restaurants or something else?"`).*
+- *Saved reports: `backend/eval/results_live.json`, `backend/eval/retry_10_live.json`, `backend/eval/retry_5_max8.json`, and `backend/eval/results.json`.*
+
+### Test Suites Verified
+- **Backend (`pytest`, nothing deselected, fallback mode):** `54 passed, 1 warning in 20.31s`
+- **Frontend (`npm test`):** `4 test files passed, 19 passed (19)`
+- **Frontend production build (`npm run build`):** `tsc -b && vite build` succeeded (`1587 modules transformed`)
 
 ### Real Eval Failure Diagnosed & Fixed
-During unseen-question evaluation, `"The second option"` after a dish search accidentally triggered a restaurant menu lookup (`Spice Kitchen 15`), and `"Make it cheaper"` triggered the `"make it"` quantity follow-up (`add_to_cart`) instead of sorting for cheaper dishes. We fixed both in `backend/app/agent/genie.py` by tracking `state.last_mode` (`"dishes"` vs `"restaurants"`) for ordinal resolution and requiring an explicit numeric/word quantity for `"make it <N>"` follow-ups.
+On our first live Gemini tool-calling run (`gemini-3-flash-preview`), turn 2 after a `functionCall` returned **HTTP 400 Bad Request** and dropped into fallback mode. Inspecting the response showed Gemini 3 includes a `thoughtSignature` inside `functionCall` parts that must be replayed verbatim on subsequent turns, and requires parallel `functionResponse` parts grouped in a single `user` message. We fixed `_gemini_chat_with_tools` in `backend/app/agent/llm_provider.py` and preserved `raw_parts` in `backend/app/agent/genie.py` (and moved the API key from URL query string to the `x-goog-api-key` header so it never appears in logs).
 
-## Database Migrations (Applied to Neon)
+## Local Development
 
-Both Alembic migrations (`a9b542a5554e_initial_schema` and `b7d1e4f2c901_favorites_and_addresses`) are included and applied. To verify or apply on a fresh database:
+### Backend
 ```bash
 cd backend
+python3.13 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 PYTHONPATH=. .venv/bin/alembic upgrade head
+PYTHONPATH=. .venv/bin/python -m app.db.seed
+PYTHONPATH=. .venv/bin/uvicorn app.main:app --reload
 ```
 
-## Setup (Frontend)
-
+### Frontend
 ```bash
 cd frontend
 npm install
 npm run dev
-```
-
-Open `http://localhost:5173`. In local development, Vite proxies `/api/*` requests to `http://localhost:8000`; in production (e.g., Vercel via `frontend/vercel.json`), set `VITE_API_BASE_URL` to your deployed FastAPI backend URL.
-
-### Implemented Frontend Features (Subphases 6A, 6B & 6C)
-- Auth (`Demo/Eval`, `Login`, `Register`) with `sessionStorage` JWT and `ProfileBar` (`GET`/`PATCH /api/profile`).
-- Restaurant discovery (`GET /api/restaurants`) with search, cuisine, rating, ETA, max price, and open-only filters.
-- Menu view (`GET /api/restaurants/{id}/menu`) with diet/Jain/allergen badges and spice/price filters.
-- Live backend-synced cart (`GET`/`POST`/`PATCH`/`DELETE /api/cart`), `POST /api/orders/preview` with expiration handling, and explicit confirmation (`POST /api/orders`) including separate two-step confirmation for orders above ₹2,000.
-- `GenieChat` streaming SSE client (`POST /api/agent/chat/stream`) with visible collapsible MCP tool calls/results, quick prompts, multi-turn `session_id`, and no auto-confirmation.
-- `OrderTracker` (`GET /api/orders/{id}`, `POST /api/orders/{id}/cancel`) showing the 5-step `PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED` timeline (or `CANCELLED` state). The simulator endpoint (`/advance`) is never exposed.
-
-```bash
-cd frontend
 npm test
 npm run build
 ```
+
+In production (Vercel via `frontend/vercel.json`), set `VITE_API_BASE_URL` to your deployed backend URL.

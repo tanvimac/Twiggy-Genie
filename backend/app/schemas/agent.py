@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Optional
 
 from pydantic import BaseModel, Field
 
@@ -17,3 +17,5 @@ class AgentChatResponse(BaseModel):
     reply: str
     trace: list[dict[str, Any]]
     needs_clarification: bool
+    reasoning_mode: str = "deterministic_fallback"
+    model: Optional[str] = None

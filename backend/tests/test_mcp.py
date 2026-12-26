@@ -124,8 +124,9 @@ def test_mcp_rejects_missing_and_invalid_tokens(client: TestClient) -> None:
 def test_mcp_lists_exact_eight_tools(client: TestClient) -> None:
     token = _eval_token(client)
     data = _mcp_call(client, token, "tools/list")
-    names = {t["name"] for t in data["result"]["tools"]}
-    assert names == {
+    tools = data["result"]["tools"]
+    names = {t["name"] for t in tools}
+    required = {
         "search_restaurants",
         "get_menu",
         "add_to_cart",
@@ -135,19 +136,28 @@ def test_mcp_lists_exact_eight_tools(client: TestClient) -> None:
         "track_order",
         "cancel_order",
     }
+    assert required.issubset(names)
+    assert {"remove_from_cart", "clear_cart"}.issubset(names)
+    # Every tool must expose a real typed Pydantic outputSchema (not bare additionalProperties: true)
+    for t in tools:
+        schema = t.get("outputSchema")
+        assert isinstance(schema, dict) and "properties" in schema, f"Missing typed outputSchema for {t['name']}"
 
 
 def test_mcp_end_to_end_order_flow_and_isolation(client: TestClient) -> None:
     token_a = _eval_token(client)
     token_b = _eval_token(client)
 
-    # 1. search_restaurants & get_menu
+    # 1. search_restaurants & get_menu (no untrusted `description` field!)
     sr = _mcp_call(client, token_a, "tools/call", {"name": "search_restaurants", "arguments": {"city": "Bengaluru"}})
-    assert sr["result"]["structuredContent"]["restaurants"][0]["id"] == "R001"
+    rest0 = sr["result"]["structuredContent"]["restaurants"][0]
+    assert rest0["id"] == "R001"
+    assert "description" not in rest0
 
     gm = _mcp_call(client, token_a, "tools/call", {"name": "get_menu", "arguments": {"restaurant_id": "R001"}})
     assert "dishes" in gm["result"]["structuredContent"], gm
     assert gm["result"]["structuredContent"]["dishes"][0]["id"] == "D0001"
+    assert "description" not in gm["result"]["structuredContent"]["restaurant"]
 
     # 2. add_to_cart & view_cart
     ac = _mcp_call(client, token_a, "tools/call", {"name": "add_to_cart", "arguments": {"dish_id": "D0001", "quantity": 9}})
@@ -161,22 +171,26 @@ def test_mcp_end_to_end_order_flow_and_isolation(client: TestClient) -> None:
     cid = po["result"]["structuredContent"]["confirmation_id"]
     assert po["result"]["structuredContent"]["requires_extra_confirmation"] is True
 
-    # 4. place_order without extra_confirmed fails safely; with extra_confirmed=True succeeds
+    # 4. place_order step 1 fails with isError=True and issues NEW second_confirmation_id
+    import re
     fail_po = _mcp_call(client, token_a, "tools/call", {"name": "place_order", "arguments": {"confirmation_id": cid}})
-    assert "error" in fail_po["result"]["structuredContent"]
+    assert fail_po["result"].get("isError") is True
+    err_text = fail_po["result"]["content"][0]["text"]
+    step2_id = re.search(r"second_confirmation_id=([0-9a-fA-F-]{36})", err_text).group(1)
 
     ok_po = _mcp_call(
         client,
         token_a,
         "tools/call",
-        {"name": "place_order", "arguments": {"confirmation_id": cid, "extra_confirmed": True}},
+        {"name": "place_order", "arguments": {"confirmation_id": step2_id, "extra_confirmed": True}},
     )
     oid = ok_po["result"]["structuredContent"]["id"]
     assert ok_po["result"]["structuredContent"]["status"] == "PLACED"
 
     # 5. Cross-user isolation: User B cannot track or cancel User A's order
     tr_b = _mcp_call(client, token_b, "tools/call", {"name": "track_order", "arguments": {"order_id": oid}})
-    assert tr_b["result"]["structuredContent"]["status_code"] == 404
+    assert tr_b["result"].get("isError") is True
+    assert "404" in tr_b["result"]["content"][0]["text"]
 
     # 6. User A tracks and cancels order
     tr_a = _mcp_call(client, token_a, "tools/call", {"name": "track_order", "arguments": {"order_id": oid}})

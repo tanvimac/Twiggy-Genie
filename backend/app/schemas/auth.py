@@ -5,7 +5,9 @@ from __future__ import annotations
 import uuid
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.core.allergens import normalize_allergens_strict
 
 DietType = Literal["veg", "jain", "eggetarian", "nonveg"]
 
@@ -17,6 +19,11 @@ class RegisterRequest(BaseModel):
     diet: DietType = "veg"
     allergens: list[str] = Field(default_factory=list)
     default_budget: Optional[float] = Field(default=None, gt=0)
+
+    @field_validator("allergens")
+    @classmethod
+    def validate_allergens(cls, value: list[str]) -> list[str]:
+        return normalize_allergens_strict(value)
 
 
 class LoginRequest(BaseModel):
@@ -47,6 +54,11 @@ class EvalTokenRequest(BaseModel):
     allergens: list[str] = Field(default_factory=list)
     city: str = Field(..., min_length=2, max_length=50)
     budget: float = Field(..., gt=0)
+
+    @field_validator("allergens")
+    @classmethod
+    def validate_allergens(cls, value: list[str]) -> list[str]:
+        return normalize_allergens_strict(value)
 
 
 class EvalTokenResponse(BaseModel):

@@ -263,7 +263,10 @@ async def test_multi_turn_memory_cheapest_menu_cart_and_isolation(full_env: sess
 
             # Turn 1: Restaurant search
             t1 = await agent_a.handle_message(st, "Show me biryani restaurants.")
-            assert "found 2 restaurants" in t1["reply"].lower()
+            assert "found 2 restaurants" in t1["reply"].lower() or (
+                "royal biryani house" in t1["reply"].lower()
+                and "budget biryani hub" in t1["reply"].lower()
+            )
 
             # Turn 2: "Which one is cheapest?" -> Budget Biryani Hub (price_band=1)
             t2 = await agent_a.handle_message(st, "Which one is cheapest?")

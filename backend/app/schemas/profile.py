@@ -5,7 +5,9 @@ from __future__ import annotations
 import uuid
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.core.allergens import normalize_allergens_strict
 
 DietType = Literal["veg", "jain", "eggetarian", "nonveg"]
 
@@ -33,3 +35,10 @@ class ProfileUpdateRequest(BaseModel):
     delivery_address: Optional[str] = Field(default=None, max_length=500)
     lat: Optional[float] = Field(default=None, ge=-90, le=90)
     lng: Optional[float] = Field(default=None, ge=-180, le=180)
+
+    @field_validator("allergens")
+    @classmethod
+    def validate_allergens(cls, value: Optional[list[str]]) -> Optional[list[str]]:
+        if value is None:
+            return None
+        return normalize_allergens_strict(value)
