@@ -21,6 +21,14 @@ import type {
   UserProfile,
 } from "../types/api";
 
+export const API_BASE_URL = (
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ""
+).replace(/\/+$/, "");
+
+function apiUrl(path: string): string {
+  return `${API_BASE_URL}${path}`;
+}
+
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {
@@ -44,7 +52,7 @@ async function request<T>(
 
   let response: Response;
   try {
-    response = await fetch(path, { ...options, headers });
+    response = await fetch(apiUrl(path), { ...options, headers });
   } catch {
     throw new ApiError(0, "Network error: unable to reach the server.");
   }
@@ -247,7 +255,7 @@ export const apiClient = {
   ): Promise<void> => {
     let response: Response;
     try {
-      response = await fetch("/api/agent/chat/stream", {
+      response = await fetch(apiUrl("/api/agent/chat/stream"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

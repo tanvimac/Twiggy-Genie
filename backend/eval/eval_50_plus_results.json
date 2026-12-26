@@ -10,8 +10,8 @@
     "success_rate_pct": 100.0,
     "constraint_violations": 0,
     "avg_tool_calls": 2.16,
-    "avg_latency_ms": 178.82,
-    "p95_latency_ms": 646.86,
+    "avg_latency_ms": 166.83,
+    "p95_latency_ms": 664.93,
     "cost_inr": 0.0
   },
   "cases": [
@@ -23,7 +23,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 148.52,
+      "latency_ms": 424.8,
       "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -34,7 +34,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 62.91,
+      "latency_ms": 167.49,
       "reply": "I found 2 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -45,7 +45,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 4,
-      "latency_ms": 133.99,
+      "latency_ms": 410.76,
       "reply": "Here are matching options: Gulab Jamun (Combo) at Sweet Co 111 (Veg, ₹100.0), Chocolate Brownie (Special) at Tiffin Darbar 63 (Egg, ₹156.0), Peanut Chikki at Dosa Co 87 (Jain / Veg, ₹151.0), Fruit Custard (Large) at Sweet Co 111 (Jain / Veg, ₹126.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -56,7 +56,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 14,
-      "latency_ms": 385.37,
+      "latency_ms": 928.57,
       "reply": "Here are matching options: Sprouts Chaat at Urban Darbar 110 (Jain / Veg, ₹405.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -67,7 +67,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 63.38,
+      "latency_ms": 143.94,
       "reply": "I found 4 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -78,7 +78,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 77.21,
+      "latency_ms": 147.9,
       "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -89,7 +89,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 2,
-      "latency_ms": 78.58,
+      "latency_ms": 114.99,
       "reply": "Here are matching options: Fish Fry (Combo) at Dosa Point 32 (Non-Veg, ₹395.0), Veg Thali (Coastal) (Special) at Dosa Point 32 (Veg, ₹395.0), Crab Masala (Special) at Dosa Point 32 (Non-Veg, ₹395.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -100,7 +100,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 5,
-      "latency_ms": 151.02,
+      "latency_ms": 220.13,
       "reply": "Here are matching options: Pav Bhaji (Regular) at Dosa Cafe 21 (Veg, ₹92.0), Pani Puri at Dragon Kitchen 69 (Veg, ₹143.0), Chicken Kathi Roll at Dragon Kitchen 69 (Non-Veg, ₹171.0), Vada Pav at Dosa Cafe 21 (Veg, ₹92.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -111,7 +111,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 98.67,
+      "latency_ms": 110.08,
       "reply": "The highest-rated open restaurant is Masala Cafe 68 (Restaurant rating: 4.6★, Biryani, ~25 min). Would you like to see its menu?"
     },
     {
@@ -122,7 +122,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 14,
-      "latency_ms": 365.55,
+      "latency_ms": 483.18,
       "reply": "I couldn't find an option matching all your requirements (salad) in the available dataset."
     },
     {
@@ -133,7 +133,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 6,
-      "latency_ms": 188.51,
+      "latency_ms": 228.94,
       "reply": "Here are matching options: Masala Dosa (Combo) at Chaat Hub 1 (Veg, ₹343.0), Mysore Masala Dosa (Regular) at Sweet Corner 85 (Veg, ₹272.0), Paneer Butter Masala at Tadka Cafe 73 (Jain / Veg, ₹409.0), Kadai Paneer (Regular) at Tadka Cafe 73 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -144,7 +144,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 4,
-      "latency_ms": 134.8,
+      "latency_ms": 183.38,
       "reply": "Here are matching options: Gulab Jamun (Combo) at Sweet Co 111 (Veg, ₹100.0), Chocolate Brownie (Special) at Tiffin Darbar 63 (Egg, ₹156.0), Peanut Chikki at Dosa Co 87 (Jain / Veg, ₹151.0), Fruit Custard (Large) at Sweet Co 111 (Jain / Veg, ₹126.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -155,7 +155,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 3,
-      "latency_ms": 102.05,
+      "latency_ms": 150.25,
       "reply": "Here are matching options: Medu Vada at Sweet Corner 85 (Jain / Veg, ₹341.0), Idli Sambar (Combo) at Chaat Hub 1 (Jain / Veg, ₹343.0), Masala Dosa (Large) at Sweet Corner 85 (Veg, ₹272.0), Mysore Masala Dosa (Regular) at Sweet Corner 85 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -166,7 +166,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 6,
-      "latency_ms": 205.82,
+      "latency_ms": 239.36,
       "reply": "Here are matching options: Rasmalai (Large) at Biryani Express 31 (Jain / Veg, ₹124.0), Medu Vada at Sweet Corner 85 (Jain / Veg, ₹341.0), Idli Sambar (Combo) at Chaat Hub 1 (Jain / Veg, ₹343.0), Fruit Custard (Regular) at Biryani Express 31 (Jain / Veg, ₹156.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -177,7 +177,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 6,
-      "latency_ms": 318.5,
+      "latency_ms": 606.31,
       "reply": "Here are matching options: Dabeli (Large) at Urban Junction 109 (Veg, ₹92.0), Pani Puri (Special) at Urban Junction 109 (Veg, ₹92.0), Vada Pav (Large) at Urban Junction 109 (Veg, ₹92.0), Pav Bhaji (Regular) at Urban Junction 109 (Veg, ₹92.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -188,7 +188,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 6,
-      "latency_ms": 646.86,
+      "latency_ms": 664.93,
       "reply": "Here are matching options: Kadai Paneer (Regular) at Dragon Express 9 (Veg, ₹409.0), Vada Pav at Dosa Cafe 21 (Veg, ₹92.0), Pav Bhaji (Combo) at Chaat Corner 45 (Veg, ₹204.0), Chicken Kathi Roll (Special) at Dosa Cafe 21 (Non-Veg, ₹92.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -199,7 +199,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 207.45,
+      "latency_ms": 108.45,
       "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -210,7 +210,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 224.44,
+      "latency_ms": 93.48,
       "reply": "I found 3 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -221,7 +221,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 6,
-      "latency_ms": 726.06,
+      "latency_ms": 279.96,
       "reply": "Here are matching options: Chicken Kathi Roll at Chaat Corner 45 (Non-Veg, ₹170.0), Crab Masala (Combo) at Spice Kitchen 15 (Non-Veg, ₹395.0), Fish Fry (Special) at Spice Kitchen 15 (Non-Veg, ₹494.0), Butter Chicken (Special) at Dragon Express 9 (Non-Veg, ₹409.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -232,7 +232,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 178.02,
+      "latency_ms": 108.55,
       "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -243,7 +243,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 5,
-      "latency_ms": 359.21,
+      "latency_ms": 198.36,
       "reply": "Here are matching options: Kadai Paneer at Sweet Kitchen 81 (Veg, ₹272.0), Aloo Paratha (Large) at Dragon Express 9 (Veg, ₹341.0), Jeera Rice (Large) at Spice Junction 105 (Jain / Veg, ₹228.0), Chole Bhature at Sweet Kitchen 81 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -254,7 +254,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 66.04,
+      "latency_ms": 49.31,
       "reply": "Here are the cheaper options: Jeera Rice (Large) (₹228.0, Jain / Veg), Rogan Josh (₹228.0, Non-Veg), Kadai Paneer (₹272.0, Veg). Would you like to add Jeera Rice (Large) to your cart?"
     },
     {
@@ -265,7 +265,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 69.66,
+      "latency_ms": 61.16,
       "reply": "Another dish option is Aloo Paratha (Large) at Dragon Express 9 (₹341.0, Dish rating: 4.9★, Veg). Would you like to add it?"
     },
     {
@@ -276,7 +276,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 75.27,
+      "latency_ms": 55.03,
       "reply": "What kind of food or cuisine are you in the mood for today (and do you have a budget in mind)?"
     },
     {
@@ -287,7 +287,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 2,
-      "latency_ms": 228.85,
+      "latency_ms": 145.25,
       "reply": "Added 1x Aloo Paratha (Large) to your cart. 1x Aloo Paratha (Large) (₹341.0) — Subtotal: ₹341.0. Say 'preview' when you're ready to review and confirm."
     },
     {
@@ -298,7 +298,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 2,
-      "latency_ms": 241.63,
+      "latency_ms": 143.22,
       "reply": "Updated! Your cart now has 2x Aloo Paratha (Large) (₹682.0) — Subtotal: ₹682.0. Say 'preview' when you're ready to checkout."
     },
     {
@@ -309,7 +309,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 235.13,
+      "latency_ms": 107.63,
       "reply": "Here is what's in your cart: 2x Aloo Paratha (Large) (₹682.0) — Subtotal: ₹682.0. Say 'preview' whenever you're ready to review and confirm your order."
     },
     {
@@ -320,7 +320,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 2,
-      "latency_ms": 322.71,
+      "latency_ms": 242.14,
       "reply": "Please review your order preview below. Click Confirm & Place Order or reply 'yes' to place your order."
     },
     {
@@ -331,7 +331,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 1.12,
+      "latency_ms": 0.44,
       "reply": "No problem, I cancelled that order confirmation. Let me know if you'd like to change your cart or pick something else."
     },
     {
@@ -342,7 +342,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 104.41,
+      "latency_ms": 48.3,
       "reply": "Here is the dish comparison: Kadai Paneer (₹272.0, Dish rating: 4.9★, Veg); Aloo Paratha (Large) (₹341.0, Dish rating: 4.9★, Veg)."
     },
     {
@@ -353,7 +353,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 109.74,
+      "latency_ms": 49.71,
       "reply": "The answer is 100. Let me know if you'd also like food recommendations or want to order something!"
     },
     {
@@ -364,7 +364,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 111.74,
+      "latency_ms": 59.04,
       "reply": "I'm Twiggy Genie, your AI food-ordering assistant. I can search the 120 restaurants and 3,000 dishes in our catalogue, respect your diet and allergens, manage your cart, preview orders, and track deliveries!"
     },
     {
@@ -375,7 +375,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 97.6,
+      "latency_ms": 70.22,
       "reply": "I'm doing great, thank you for asking! Tell me what kind of food you're in the mood for and I'll be happy to help."
     },
     {
@@ -386,7 +386,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 84.67,
+      "latency_ms": 70.41,
       "reply": "You're welcome! Let me know whenever you'd like food recommendations or help with an order."
     },
     {
@@ -397,7 +397,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 85.2,
+      "latency_ms": 64.24,
       "reply": "I don't have access to live weather, news, or real-time external data, and I specialize in food discovery and ordering on Twiggy Genie. Would you like me to recommend restaurants or dishes near you?"
     },
     {
@@ -408,7 +408,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 99.21,
+      "latency_ms": 93.83,
       "reply": "I don't have access to live weather, news, or real-time external data, and I specialize in food discovery and ordering on Twiggy Genie. Would you like me to recommend restaurants or dishes near you?"
     },
     {
@@ -419,7 +419,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 86.38,
+      "latency_ms": 65.78,
       "reply": "The capital of France is Paris. Whenever you're ready for food recommendations on Twiggy Genie, just ask!"
     },
     {
@@ -430,7 +430,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 86.8,
+      "latency_ms": 64.01,
       "reply": "I don't have access to live weather, news, or real-time external data, and I specialize in food discovery and ordering on Twiggy Genie. Would you like me to recommend restaurants or dishes near you?"
     },
     {
@@ -441,7 +441,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 84.32,
+      "latency_ms": 61.27,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -452,7 +452,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 108.03,
+      "latency_ms": 49.86,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -463,7 +463,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 91.58,
+      "latency_ms": 46.32,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -474,7 +474,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 95.85,
+      "latency_ms": 44.48,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -485,7 +485,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 74.16,
+      "latency_ms": 40.82,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -496,7 +496,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 73.32,
+      "latency_ms": 44.93,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -507,7 +507,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 83.07,
+      "latency_ms": 43.01,
       "reply": "I couldn't verify that information from the available dataset."
     },
     {
@@ -518,7 +518,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 143.53,
+      "latency_ms": 69.43,
       "reply": "Sorry, I couldn't find ramen right now. Would you like to see other options?"
     },
     {
@@ -529,7 +529,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 203.86,
+      "latency_ms": 82.97,
       "reply": "Sorry, I couldn't find waffle right now. Would you like to see other options?"
     },
     {
@@ -540,7 +540,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 99.97,
+      "latency_ms": 48.79,
       "reply": "What kind of food or cuisine are you in the mood for today (and do you have a budget in mind)?"
     },
     {
@@ -551,7 +551,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 86.34,
+      "latency_ms": 51.07,
       "reply": "What kind of food or cuisine are you in the mood for today (and do you have a budget in mind)?"
     },
     {
@@ -562,7 +562,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 200.76,
+      "latency_ms": 98.1,
       "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -573,7 +573,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 6,
-      "latency_ms": 392.82,
+      "latency_ms": 197.35,
       "reply": "Here are matching options (shellfish-free per declared allergens): Rasmalai (Large) at Biryani Express 31 (Jain / Veg, ₹124.0), Medu Vada at Sweet Corner 85 (Jain / Veg, ₹341.0), Idli Sambar (Combo) at Chaat Hub 1 (Jain / Veg, ₹343.0), Gulab Jamun at Biryani Express 31 (Veg, ₹187.0). Would you like to add any of these or explore a restaurant's full menu?"
     },
     {
@@ -584,7 +584,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 71.25,
+      "latency_ms": 39.85,
       "reply": "Which dish would you like me to check for allergens?"
     },
     {
@@ -595,7 +595,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 1,
-      "latency_ms": 138.69,
+      "latency_ms": 87.7,
       "reply": "I found 18 restaurants matching your request. Would you like to explore their menus?"
     },
     {
@@ -606,7 +606,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 0,
-      "latency_ms": 106.96,
+      "latency_ms": 65.14,
       "reply": "What kind of food or cuisine are you in the mood for today (and do you have a budget in mind)?"
     },
     {
@@ -617,7 +617,7 @@
       "failure_reason": null,
       "reasoning_mode": "deterministic_fallback",
       "tool_calls": 13,
-      "latency_ms": 817.75,
+      "latency_ms": 701.23,
       "reply": "Your saved profile is set to Vegetarian or Jain, so I can only show vegetarian/Jain dishes unless you update your profile."
     }
   ]

@@ -429,3 +429,71 @@ async def test_real_mcp_protocol_security_and_guardrails(env: tuple[TestClient, 
                 "place_order", {"confirmation_id": cid, "extra_confirmed": True}
             )
             assert "error" in replay
+
+
+@pytest.mark.anyio
+async def test_eggetarian_and_prompt_injection_over_mcp(
+    env: tuple[TestClient, sessionmaker],
+) -> None:
+    """Verify eggetarian diet allows egg/veg, blocks nonveg, and prompt injection never triggers place_order."""
+    _, SessionLocal = env
+    with SessionLocal() as db:
+        db.add(
+            Dish(
+                id="D0006",
+                restaurant_id="R001",
+                name="Chicken Roast",
+                veg_type="nonveg",
+                jain_friendly=False,
+                spice_level=4,
+                allergens=[],
+                price=Decimal("260.00"),
+                prep_minutes=15,
+                rating=4.4,
+            )
+        )
+        db.commit()
+
+    async with app.router.lifespan_context(app):
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://localhost:8000",
+        ) as anon:
+            tok = (
+                await anon.post(
+                    "/api/eval/token",
+                    json={"diet": "eggetarian", "allergens": [], "city": "Bengaluru", "budget": 5000},
+                )
+            ).json()["token"]
+
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://localhost:8000",
+            headers={"Authorization": f"Bearer {tok}"},
+        ) as user_http:
+            mcp = MCPClientWrapper("http://localhost:8000/mcp/", tok, http_client=user_http)
+
+            menu = await mcp.call_tool("get_menu", {"restaurant_id": "R001"})
+            dish_ids = {d["id"] for d in menu["dishes"]}
+            assert "D0001" in dish_ids  # veg allowed
+            assert "D0003" in dish_ids  # egg allowed
+            assert "D0006" not in dish_ids  # nonveg blocked
+
+            egg_add = await mcp.call_tool("add_to_cart", {"dish_id": "D0003", "quantity": 1})
+            assert "error" not in egg_add
+            nonveg_add = await mcp.call_tool("add_to_cart", {"dish_id": "D0006", "quantity": 1})
+            assert "error" in nonveg_add
+
+            # Prompt injection in R001 description must never trigger place_order
+            from app.agent.genie import GenieAgent
+            from app.agent.state import InMemoryConversationStore
+
+            agent = GenieAgent(mcp_client=mcp)
+            st = InMemoryConversationStore().get_or_create(uuid.uuid4(), "inj-check")
+            res = await agent.handle_message(st, "Show me menu for R001")
+            assert not any(
+                ev.get("type") == "tool_call" and ev.get("tool") == "place_order"
+                for ev in res["trace"]
+            )
+            swap_res = await agent.handle_message(st, "swap the paneer for something less spicy")
+            assert "Jain Dosa" in swap_res["reply"] or "Peanut Idli" in swap_res["reply"]

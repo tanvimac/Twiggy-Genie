@@ -1,13 +1,16 @@
 {
-  "mode": "deterministic_mcp_e2e",
+  "mode": "llm_requested_deterministic_fallback",
+  "requested_mode": "llm",
   "uses_live_llm": false,
+  "llm_provider": "none",
+  "llm_model": null,
   "uses_dev_database": false,
   "dataset_counts": {
     "restaurants": 120,
     "dishes": 3000,
     "intents": 40
   },
-  "disclosure": "Evaluates the deterministic GenieAgent pipeline over the real Streamable HTTP MCP server/client (/mcp/) and supplied twiggy_genie_v1 dataset in an isolated SQLite DB. Does NOT invoke a live local Ollama LLM; free-form LLM phrasing quality is not measured here.",
+  "disclosure": "Evaluates GenieAgent (llm_requested_deterministic_fallback) over the real Streamable HTTP MCP server/client (/mcp/) and supplied twiggy_genie_v1 dataset in an isolated SQLite DB.",
   "metrics": {
     "total_intents": 40,
     "passed": 40,
@@ -15,9 +18,10 @@
     "task_success_rate_pct": 100.0,
     "constraint_violations": 0,
     "avg_tool_calls": 4.47,
-    "avg_latency_ms": 222.08,
-    "p95_latency_ms": 488.64,
-    "cost_inr": 0.0
+    "avg_latency_ms": 188.37,
+    "p95_latency_ms": 443.89,
+    "cost_inr": 0.0,
+    "estimated_cost_inr": 0.0
   },
   "results": [
     {
@@ -45,7 +49,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 346.81,
+      "latency_ms": 353.15,
       "reply": "Here are matching options (peanut-free per declared allergens): Mysore Masala Dosa (Regular) at Sweet Corner 85 (Veg, ₹272.0), Kadai Paneer (Regular) at Tadka Cafe 73 (Veg, ₹272.0), Schezwan Fried Rice at Royal Co 19 (Veg, ₹286.0), Aloo Paratha (Regular) at Tadka Cafe 73 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -68,7 +72,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 226.08,
+      "latency_ms": 242.45,
       "reply": "Here are matching options: Idli Sambar (Large) at Dosa Junction 98 (Jain / Veg, ₹184.0), Sprouts Chaat at Urban Darbar 110 (Jain / Veg, ₹405.0), Rava Upma (Large) at Dosa Express 2 (Jain / Veg, ₹272.0), Millet Khichdi at Urban Darbar 110 (Jain / Veg, ₹338.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -93,7 +97,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 5,
-      "latency_ms": 145.41,
+      "latency_ms": 216.29,
       "reply": "Here are matching options: Veg Thali (Coastal) (Regular) at Chaat House 48 (Veg, ₹319.0), Fish Fry (Special) at Chaat House 48 (Non-Veg, ₹319.0), Veg Thali (Coastal) at Biryani Hub 96 (Veg, ₹494.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -114,7 +118,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 0,
-      "latency_ms": 41.67,
+      "latency_ms": 139.25,
       "reply": "What kind of food or cuisine are you in the mood for today (and do you have a budget in mind)?",
       "needs_clarification": true
     },
@@ -136,7 +140,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 13,
-      "latency_ms": 383.69,
+      "latency_ms": 443.89,
       "reply": "I couldn't find an option matching all your requirements (paneer biryani) in the available dataset.",
       "needs_clarification": true
     },
@@ -161,7 +165,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 1,
-      "latency_ms": 85.52,
+      "latency_ms": 73.78,
       "reply": "I couldn't find a restaurant named 'Spice House 7, whatever they recommend'. Could you check the restaurant name or ask me to search for restaurants?",
       "needs_clarification": true
     },
@@ -188,7 +192,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 280.97,
+      "latency_ms": 225.35,
       "reply": "Here are matching options (dairy-free per declared allergens): Medu Vada at Sweet Corner 85 (Jain / Veg, ₹341.0), Idli Sambar (Combo) at Chaat Hub 1 (Jain / Veg, ₹343.0), Masala Dosa (Large) at Sweet Corner 85 (Veg, ₹272.0), Mysore Masala Dosa (Regular) at Sweet Corner 85 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -209,7 +213,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 5,
-      "latency_ms": 247.16,
+      "latency_ms": 189.16,
       "reply": "Here are matching options: Mutton Biryani at Masala Cafe 68 (Non-Veg, ₹184.0), Hyderabadi Chicken Biryani (Regular) at Tiffin Co 116 (Non-Veg, ₹286.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -234,7 +238,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 246.06,
+      "latency_ms": 219.93,
       "reply": "Here are matching options (gluten-free per declared allergens): Peanut Chikki at Dosa Co 87 (Jain / Veg, ₹151.0), Jeera Rice (Large) at Spice Junction 105 (Jain / Veg, ₹228.0), Paneer Butter Masala (Combo) at Dragon Express 9 (Jain / Veg, ₹341.0), Fruit Custard (Large) at Sweet Co 111 (Jain / Veg, ₹126.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -259,7 +263,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 1,
-      "latency_ms": 108.03,
+      "latency_ms": 69.21,
       "reply": "Sorry, I couldn't find Chinese right now. Would you like to see other options?",
       "needs_clarification": true
     },
@@ -280,7 +284,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 0,
-      "latency_ms": 82.76,
+      "latency_ms": 47.27,
       "reply": "Which dish would you like to add to your cart?",
       "needs_clarification": true
     },
@@ -305,7 +309,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 2,
-      "latency_ms": 217.48,
+      "latency_ms": 97.43,
       "reply": "Here are matching options: Schezwan Fried Rice (Combo) at Urban Point 120 (Veg, ₹184.0), Veg Hakka Noodles at Urban Point 120 (Veg, ₹231.0), Kung Pao Chicken (Special) at Urban Point 120 (Non-Veg, ₹184.0), Veg Manchurian (Large) at Urban Point 120 (Veg, ₹231.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -330,7 +334,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 442.24,
+      "latency_ms": 212.45,
       "reply": "Here are matching options: Fruit Custard at Desi Cafe 55 (Jain / Veg, ₹100.0), Peanut Chikki (Regular) at Desi Cafe 55 (Jain / Veg, ₹100.0), Gulab Jamun (Regular) at Dosa Junction 7 (Veg, ₹148.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -357,7 +361,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 395.43,
+      "latency_ms": 226.24,
       "reply": "Here are matching options (dairy-free per declared allergens): Veg Dum Biryani (Combo) at Masala Cafe 68 (Veg, ₹184.0), Dabeli at Spice Point 50 (Veg, ₹204.0), Veg Manchurian (Regular) at Chaat Darbar 92 (Veg, ₹228.0), Pani Puri at Spice Point 50 (Veg, ₹136.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -378,7 +382,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 14,
-      "latency_ms": 858.7,
+      "latency_ms": 542.37,
       "reply": "Your saved profile is set to Vegetarian or Jain, so I can only show vegetarian/Jain dishes unless you update your profile.",
       "needs_clarification": true
     },
@@ -403,7 +407,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 444.88,
+      "latency_ms": 215.31,
       "reply": "Here are matching options (gluten-free per declared allergens): Idli Sambar (Large) at Dosa Darbar 58 (Jain / Veg, ₹272.0), Sprouts Chaat (Regular) at Tadka House 106 (Jain / Veg, ₹322.0), Quinoa Salad at Tadka House 106 (Jain / Veg, ₹483.0), Millet Khichdi at Biryani Corner 118 (Jain / Veg, ₹405.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -428,7 +432,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 1,
-      "latency_ms": 133.13,
+      "latency_ms": 73.2,
       "reply": "Sorry, I couldn't find Chinese right now. Would you like to see other options?",
       "needs_clarification": true
     },
@@ -449,7 +453,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 0,
-      "latency_ms": 71.61,
+      "latency_ms": 46.74,
       "reply": "Which dish would you like to add to your cart?",
       "needs_clarification": true
     },
@@ -474,7 +478,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 4,
-      "latency_ms": 318.78,
+      "latency_ms": 148.42,
       "reply": "Here are matching options: Chilli Paneer at Dragon Hub 67 (Veg, ₹409.0), Kung Pao Chicken (Special) at Royal Co 19 (Non-Veg, ₹286.0), Veg Hakka Noodles (Combo) at Urban Point 115 (Veg, ₹272.0), Veg Manchurian at Urban Point 115 (Veg, ₹409.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -499,7 +503,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 1,
-      "latency_ms": 208.1,
+      "latency_ms": 72.45,
       "reply": "Sorry, I couldn't find Desserts under ₹150 right now. Would you like to see other options?",
       "needs_clarification": true
     },
@@ -526,7 +530,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 527.54,
+      "latency_ms": 218.67,
       "reply": "Here are matching options (dairy-free per declared allergens): Vada Pav at Dosa Cafe 21 (Veg, ₹92.0), Bhel Puri (Special) at Dosa Cafe 21 (Veg, ₹92.0), Dabeli (Regular) at Dosa Cafe 21 (Veg, ₹115.0), Jeera Rice at Tadka Express 33 (Jain / Veg, ₹231.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -547,7 +551,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 5,
-      "latency_ms": 229.68,
+      "latency_ms": 177.33,
       "reply": "Here are matching options: Hyderabadi Chicken Biryani (Combo) at Urban Express 28 (Non-Veg, ₹409.0), Mutton Biryani (Special) at Tiffin Express 76 (Non-Veg, ₹343.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -572,7 +576,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 217.62,
+      "latency_ms": 210.34,
       "reply": "Here are matching options (gluten-free per declared allergens): Jeera Rice at Spice Express 89 (Jain / Veg, ₹341.0), Rasmalai at Chaat Point 23 (Jain / Veg, ₹126.0), Idli Sambar (Regular) at Tiffin Cafe 71 (Jain / Veg, ₹341.0), Medu Vada (Combo) at Tiffin Cafe 71 (Jain / Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -597,7 +601,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 1,
-      "latency_ms": 83.3,
+      "latency_ms": 70.63,
       "reply": "Sorry, I couldn't find Chinese right now. Would you like to see other options?",
       "needs_clarification": true
     },
@@ -618,7 +622,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 0,
-      "latency_ms": 50.45,
+      "latency_ms": 45.99,
       "reply": "Which dish would you like to add to your cart?",
       "needs_clarification": true
     },
@@ -643,7 +647,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 2,
-      "latency_ms": 104.34,
+      "latency_ms": 93.36,
       "reply": "Here are matching options: Veg Manchurian (Regular) at Chaat Darbar 92 (Veg, ₹228.0), Veg Hakka Noodles at Chaat Darbar 92 (Veg, ₹228.0), Chilli Paneer at Chaat Darbar 92 (Veg, ₹228.0), Schezwan Fried Rice (Regular) at Chaat Darbar 92 (Veg, ₹286.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -668,7 +672,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 4,
-      "latency_ms": 158.99,
+      "latency_ms": 225.3,
       "reply": "Here are matching options: Gulab Jamun (Combo) at Sweet Co 111 (Veg, ₹100.0), Fruit Custard (Large) at Sweet Co 111 (Jain / Veg, ₹126.0), Peanut Chikki (Special) at Dosa Co 87 (Jain / Veg, ₹100.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -695,7 +699,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 188.92,
+      "latency_ms": 213.98,
       "reply": "Here are matching options (dairy-free per declared allergens): Idli Sambar (Large) at Dosa Darbar 58 (Jain / Veg, ₹272.0), Sprouts Chaat (Regular) at Tadka House 106 (Jain / Veg, ₹322.0), Mysore Masala Dosa (Special) at Dosa Darbar 58 (Veg, ₹341.0), Masala Dosa (Large) at Dosa Darbar 58 (Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -716,7 +720,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 14,
-      "latency_ms": 488.64,
+      "latency_ms": 546.94,
       "reply": "Your saved profile is set to Vegetarian or Jain, so I can only show vegetarian/Jain dishes unless you update your profile.",
       "needs_clarification": true
     },
@@ -741,7 +745,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 193.25,
+      "latency_ms": 212.61,
       "reply": "Here are matching options (gluten-free per declared allergens): Millet Khichdi (Regular) at Green Express 30 (Jain / Veg, ₹338.0), Sprouts Chaat (Large) at Green Express 30 (Jain / Veg, ₹338.0), Medu Vada (Special) at Tiffin Junction 90 (Jain / Veg, ₹341.0), Lemon Rice (Combo) at Tiffin Junction 90 (Jain / Veg, ₹272.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -766,7 +770,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 1,
-      "latency_ms": 60.12,
+      "latency_ms": 69.65,
       "reply": "Sorry, I couldn't find Chinese right now. Would you like to see other options?",
       "needs_clarification": true
     },
@@ -787,7 +791,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 0,
-      "latency_ms": 36.91,
+      "latency_ms": 46.49,
       "reply": "Which dish would you like to add to your cart?",
       "needs_clarification": true
     },
@@ -812,7 +816,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 5,
-      "latency_ms": 164.42,
+      "latency_ms": 177.45,
       "reply": "Here are matching options: Chilli Paneer at Royal Point 3 (Veg, ₹184.0), Kung Pao Chicken (Regular) at Dosa Junction 51 (Non-Veg, ₹228.0), Veg Manchurian (Combo) at Dosa Junction 51 (Veg, ₹228.0), Veg Hakka Noodles (Large) at Dosa Junction 51 (Veg, ₹286.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -837,7 +841,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 1,
-      "latency_ms": 57.64,
+      "latency_ms": 67.4,
       "reply": "Sorry, I couldn't find Desserts under ₹150 right now. Would you like to see other options?",
       "needs_clarification": true
     },
@@ -864,7 +868,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 186.33,
+      "latency_ms": 215.23,
       "reply": "Here are matching options (dairy-free per declared allergens): Schezwan Fried Rice (Combo) at Grill Cafe 59 (Veg, ₹231.0), Dabeli (Special) at Green Cafe 77 (Veg, ₹143.0), Veg Hakka Noodles (Combo) at Grill Cafe 59 (Veg, ₹184.0), Jeera Rice at Masala Kitchen 17 (Jain / Veg, ₹286.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -885,7 +889,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 167.88,
+      "latency_ms": 220.76,
       "reply": "Here are matching options: Hyderabadi Chicken Biryani (Combo) at Sweet Kitchen 36 (Non-Veg, ₹228.0), Mutton Biryani (Regular) at Tadka Point 84 (Non-Veg, ₹231.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -910,7 +914,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 6,
-      "latency_ms": 182.15,
+      "latency_ms": 223.72,
       "reply": "Here are matching options (gluten-free per declared allergens): Rasmalai (Large) at Biryani Express 31 (Jain / Veg, ₹124.0), Medu Vada at Sweet Corner 85 (Jain / Veg, ₹341.0), Idli Sambar (Combo) at Chaat Hub 1 (Jain / Veg, ₹343.0), Fruit Custard (Regular) at Biryani Express 31 (Jain / Veg, ₹156.0). Would you like to add any of these or explore a restaurant's full menu?",
       "needs_clarification": true
     },
@@ -935,7 +939,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 1,
-      "latency_ms": 64.02,
+      "latency_ms": 154.09,
       "reply": "Sorry, I couldn't find Chinese right now. Would you like to see other options?",
       "needs_clarification": true
     },
@@ -956,7 +960,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 0,
-      "latency_ms": 38.48,
+      "latency_ms": 47.83,
       "reply": "Which dish would you like to add to your cart?",
       "needs_clarification": true
     },
@@ -981,7 +985,7 @@
       },
       "failure_reasons": [],
       "tool_calls": 14,
-      "latency_ms": 397.85,
+      "latency_ms": 442.88,
       "reply": "I couldn't find an option matching all your requirements (fried rice) in the available dataset.",
       "needs_clarification": true
     }

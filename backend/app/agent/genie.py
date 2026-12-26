@@ -680,6 +680,58 @@ class GenieAgent:
                 f"Updated! Your cart now has {_format_cart_summary(cart)}. Say 'preview' when you're ready to checkout."
             )
 
+        # 7b. Swap / replace dish ("swap the paneer for something less spicy", "replace with mild dish")
+        if any(k in lower for k in ("swap", "replace", "badal do")) or llm_intent == "swap_dish":
+            cart_now = await run_tool("view_cart", {})
+            target_rid = cart_now.get("restaurant_id") or state.last_restaurant_id
+            if not target_rid:
+                return respond(
+                    "Which restaurant's menu would you like me to find a replacement dish from?",
+                    needs_clarification=True,
+                )
+            wants_mild = any(
+                k in lower for k in ("less spicy", "mild", "kam teekha", "not spicy", "low spice")
+            )
+            menu_res = await run_tool(
+                "get_menu",
+                {
+                    "restaurant_id": target_rid,
+                    "max_spice": 2 if wants_mild else None,
+                },
+            )
+            if "error" in menu_res:
+                return respond(f"I couldn't load that menu: {menu_res['error']}")
+
+            rest_name = menu_res.get("restaurant", {}).get("name", "the restaurant")
+            exclude_term = parsed.dish_query or ""
+            alts = [
+                d
+                for d in menu_res.get("dishes", [])
+                if _dish_is_safe_for_allergens(d, state.session_allergens)
+                and d.get("id") != state.last_dish_id
+                and (not exclude_term or exclude_term not in str(d.get("name", "")).lower())
+            ]
+            if not alts:
+                return respond(
+                    f"I couldn't find a milder alternative on {rest_name}'s menu matching your dietary and allergen settings.",
+                    needs_clarification=True,
+                )
+            alts.sort(key=lambda d: (int(d.get("spice_level", 3)), -float(d.get("rating", 0))))
+            state.last_restaurant_id = target_rid
+            state.last_restaurant_name = rest_name
+            state.last_dishes = [{**d, "restaurant_name": rest_name} for d in alts[:6]]
+            state.last_dish_id = alts[0]["id"]
+            state.last_dish_name = alts[0]["name"]
+            state.last_mode = "dishes"
+            alt_summary = ", ".join(
+                f"{d['name']} (Spice {d.get('spice_level', 'n/a')}/5, ₹{d['price']}, {_diet_label(d)})"
+                for d in alts[:3]
+            )
+            return respond(
+                f"Here are milder alternatives from {rest_name}: {alt_summary}. Would you like to add {alts[0]['name']} (you can remove the previous item in Your Cart)?",
+                needs_clarification=True,
+            )
+
         # 8. Add specific dish (by ID, ordinal, context match, or natural-language request)
         if dish_id_match and any(k in lower for k in ("add", "order", "le lo", "daal", "chahiye")):
             dish_id = dish_id_match.group(1).upper()

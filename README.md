@@ -1,6 +1,14 @@
 # Twiggy Genie
 
-AI-powered food-commerce backend, authenticated remote MCP server, and Genie web agent built on the official `twiggy_genie_v1` dataset.
+AI-powered food-commerce backend, authenticated remote MCP server, and Genie web agent built on the official `twiggy_genie_v1` dataset (120 restaurants, 3,000 dishes, 40 intents).
+
+## Live Deployment URLs
+
+| Service | URL |
+| --- | --- |
+| **Frontend (React + Vite)** | `https://<your-frontend-domain>` |
+| **Backend API (FastAPI)** | `https://<your-backend-domain>` |
+| **MCP Endpoint (Streamable HTTP)** | `https://<your-backend-domain>/mcp` |
 
 ## Setup (Backend)
 
@@ -10,7 +18,7 @@ AI-powered food-commerce backend, authenticated remote MCP server, and Genie web
    python3.13 -m venv .venv
    .venv/bin/pip install -r requirements.txt
    ```
-2. Copy `.env.example` to `.env` in the project root and set `DATABASE_URL` (Neon free-tier PostgreSQL) and `JWT_SECRET_KEY`.
+2. Copy `.env.example` to `.env` in the project root and set `DATABASE_URL` (Neon free-tier PostgreSQL) and `JWT_SECRET_KEY`. Optionally set `OLLAMA_MODEL` (for free local Ollama) or `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` (for live cloud LLM reasoning).
 3. Run migrations and seed the official dataset:
    ```bash
    PYTHONPATH=. .venv/bin/alembic upgrade head
@@ -31,7 +39,57 @@ AI-powered food-commerce backend, authenticated remote MCP server, and Genie web
     -H "Content-Type: application/json" \
     -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":300}'
   ```
-- **Tools exposed:** `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+- **Tools exposed (8):** `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
+
+### Claude Desktop (`claude_desktop_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "twiggy-genie": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://localhost:8000/mcp",
+        "--header",
+        "Authorization: Bearer <YOUR_EVAL_OR_USER_JWT>"
+      ]
+    }
+  }
+}
+```
+
+### Cursor (`.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "twiggy-genie": {
+      "url": "http://localhost:8000/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_EVAL_OR_USER_JWT>"
+      }
+    }
+  }
+}
+```
+
+### MCP Inspector
+
+```bash
+npx @modelcontextprotocol/inspector
+```
+In the Inspector UI, select **Transport Type:** `Streamable HTTP`, **URL:** `http://localhost:8000/mcp`, and add header `Authorization: Bearer <YOUR_EVAL_OR_USER_JWT>`.
+
+## Order Lifecycle Simulator (M2)
+
+Orders progress along `PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED` (or `CANCELLED` from `PLACED`/`ACCEPTED`). Evaluators can advance an active order step-by-step using:
+
+```bash
+curl -X POST "http://localhost:8000/api/orders/<ORDER_ID>/advance" \
+  -H "Authorization: Bearer <YOUR_EVAL_OR_USER_JWT>"
+```
 
 ## Running Tests
 
@@ -40,26 +98,32 @@ cd backend
 PYTHONPATH=. .venv/bin/pytest -v
 ```
 
-## Evaluation (All 40 Intents — M6)
+## Eval Results (Official 40 Intents + Generalization — M6)
 
 Runs against an isolated in-memory SQLite DB seeded with the real `dataset/restaurants.json` (120) and `dataset/dishes.json` (3,000) over the real Streamable HTTP `/mcp/` server and client (never touches Neon):
 
 ```bash
 cd backend
-PYTHONPATH=. .venv/bin/python -m eval.run_eval
+# Deterministic / Dataset-grounded NLU mode (default)
+PYTHONPATH=. .venv/bin/python -m eval.run_eval --mode deterministic
+
+# Live LLM mode (uses configured GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY / Ollama if available; falls back honestly if not)
+PYTHONPATH=. .venv/bin/python -m eval.run_eval --mode llm
 ```
 
-Saved output: `backend/eval/results.json`
-- **Mode:** `deterministic_mcp_e2e` (uses deterministic `GenieAgent`, **not** a live Ollama LLM)
-- **Intents passed:** `40 / 40 (100.0%)`
-- **Constraint violations:** `0`
-- **Average tool calls:** `0.7`
-- **Average latency:** `25.02 ms` (`p95`: `39.46 ms`)
-- **Cost:** `₹0.00` (0 external API calls)
+| Mode | Suite | Passed | Constraint Violations | Avg Tool Calls | Avg / p95 Latency | Estimated Cost |
+| --- | --- | --- | --- | --- | --- | --- |
+| `deterministic_mcp_e2e` | Official 40 Intents (`eval/run_eval.py`) | `40 / 40 (100.0%)` | `0` | `4.47` | `222.08 ms` / `488.64 ms` | `₹0.00` |
+| `deterministic_fallback` | 23 Unseen Generalization (`eval/run_generalization_eval.py`) | `23 / 23 (100.0%)` | `0` | `3.26` | `120.77 ms` / `349.68 ms` | `₹0.00` |
+| `deterministic_fallback` | 55 Varied Questions (`eval/run_50_plus_eval.py`) | `55 / 55 (100.0%)` | `0` | `2.16` | `178.82 ms` / `646.86 ms` | `₹0.00` |
+| `live_llm` (Ollama / Gemini / Groq / OpenRouter) | Official 40 Intents (`--mode llm`) | *Not run locally (no API key or Ollama model configured)* | — | — | — | — |
 
-## New Migration (Ready Locally — Not Applied to Neon Yet)
+### Real Eval Failure Diagnosed & Fixed
+During unseen-question evaluation, `"The second option"` after a dish search accidentally triggered a restaurant menu lookup (`Spice Kitchen 15`), and `"Make it cheaper"` triggered the `"make it"` quantity follow-up (`add_to_cart`) instead of sorting for cheaper dishes. We fixed both in `backend/app/agent/genie.py` by tracking `state.last_mode` (`"dishes"` vs `"restaurants"`) for ordinal resolution and requiring an explicit numeric/word quantity for `"make it <N>"` follow-ups.
 
-`backend/alembic/versions/b7d1e4f2c901_favorites_and_addresses.py` adds `favorites` and `user_addresses`. Review and run manually when ready:
+## Database Migrations (Applied to Neon)
+
+Both Alembic migrations (`a9b542a5554e_initial_schema` and `b7d1e4f2c901_favorites_and_addresses`) are included and applied. To verify or apply on a fresh database:
 ```bash
 cd backend
 PYTHONPATH=. .venv/bin/alembic upgrade head
@@ -73,7 +137,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. Vite proxies `/api/*` requests to `http://localhost:8000`.
+Open `http://localhost:5173`. In local development, Vite proxies `/api/*` requests to `http://localhost:8000`; in production (e.g., Vercel via `frontend/vercel.json`), set `VITE_API_BASE_URL` to your deployed FastAPI backend URL.
 
 ### Implemented Frontend Features (Subphases 6A, 6B & 6C)
 - Auth (`Demo/Eval`, `Login`, `Register`) with `sessionStorage` JWT and `ProfileBar` (`GET`/`PATCH /api/profile`).

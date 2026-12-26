@@ -14,6 +14,7 @@ Honest disclosure:
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import json
 import math
@@ -32,6 +33,7 @@ from sqlalchemy.pool import StaticPool
 import app.mcp.server as mcp_mod
 import app.models  # noqa: F401
 from app.agent.genie import GenieAgent
+from app.agent.llm_provider import OllamaProvider
 from app.agent.mcp_client import MCPClientWrapper
 from app.agent.state import InMemoryConversationStore
 from app.db.base import Base
@@ -104,8 +106,14 @@ def _percentile(values: list[float], pct: float) -> float:
     return round(ordered[idx], 2)
 
 
-async def run_evaluation() -> dict[str, Any]:
+async def run_evaluation(mode: str = "deterministic") -> dict[str, Any]:
     TestingSessionLocal = _setup_isolated_db()
+    llm_provider = OllamaProvider()
+    llm_status = (
+        await llm_provider.status()
+        if mode == "llm"
+        else {"available": False, "provider": "none", "model": None, "mode": "deterministic_mcp_e2e"}
+    )
     with (DATASET_DIR / "intents.json").open("r", encoding="utf-8") as f:
         intents: list[dict[str, Any]] = json.load(f)
 
@@ -258,16 +266,24 @@ async def run_evaluation() -> dict[str, Any]:
         mcp_mod.session_factory = orig_factory
 
     total = len(intents)
+    uses_live = bool(mode == "llm" and llm_status.get("available"))
+    resolved_mode = (
+        f"live_{llm_status.get('provider')}_mcp_e2e"
+        if uses_live
+        else ("llm_requested_deterministic_fallback" if mode == "llm" else "deterministic_mcp_e2e")
+    )
     summary = {
-        "mode": "deterministic_mcp_e2e",
-        "uses_live_llm": False,
+        "mode": resolved_mode,
+        "requested_mode": mode,
+        "uses_live_llm": uses_live,
+        "llm_provider": llm_status.get("provider"),
+        "llm_model": llm_status.get("model"),
         "uses_dev_database": False,
         "dataset_counts": {"restaurants": 120, "dishes": 3000, "intents": total},
         "disclosure": (
-            "Evaluates the deterministic GenieAgent pipeline over the real Streamable HTTP "
+            f"Evaluates GenieAgent ({resolved_mode}) over the real Streamable HTTP "
             "MCP server/client (/mcp/) and supplied twiggy_genie_v1 dataset in an isolated "
-            "SQLite DB. Does NOT invoke a live local Ollama LLM; free-form LLM phrasing "
-            "quality is not measured here."
+            "SQLite DB."
         ),
         "metrics": {
             "total_intents": total,
@@ -279,6 +295,7 @@ async def run_evaluation() -> dict[str, Any]:
             "avg_latency_ms": round(sum(latencies) / total, 2) if total else 0.0,
             "p95_latency_ms": _percentile(latencies, 95),
             "cost_inr": 0.0,
+            "estimated_cost_inr": 0.0,
         },
         "results": per_intent,
     }
@@ -288,5 +305,13 @@ async def run_evaluation() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    report = asyncio.run(run_evaluation())
-    print(json.dumps(report["metrics"], indent=2))
+    parser = argparse.ArgumentParser(description="Run Twiggy Genie 40-intent evaluation.")
+    parser.add_argument(
+        "--mode",
+        choices=["deterministic", "llm"],
+        default="deterministic",
+        help="Evaluation mode: deterministic (default) or llm (uses configured live LLM if available).",
+    )
+    args = parser.parse_args()
+    report = asyncio.run(run_evaluation(mode=args.mode))
+    print(json.dumps({"mode": report["mode"], "uses_live_llm": report["uses_live_llm"], "metrics": report["metrics"]}, indent=2))
